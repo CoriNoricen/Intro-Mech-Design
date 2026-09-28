@@ -5,8 +5,7 @@ public class CharacterMovement : MonoBehaviour
 {
 	private Rigidbody2D m_RB;
 
-	[SerializeField] private float m_MoveSpeed;
-	[SerializeField] private float m_JumpStrength;
+	[SerializeField] private float m_MoveSpeed, m_JumpStrength;
 	[SerializeField] private Transform m_RaycastPosition;
 	[SerializeField] private LayerMask m_GroundLayer;
 	private float m_InMove;
@@ -28,6 +27,7 @@ public class CharacterMovement : MonoBehaviour
         m_ActionMap.Default.MoveHoriz.performed += Handle_MovePerformed;
         m_ActionMap.Default.MoveHoriz.canceled += Handle_MoveCancelled;
         m_ActionMap.Default.Jump.performed += Handle_JumpPerformed;
+        m_ActionMap.Default.Jump.canceled += Handle_JumpCanceled;
     }
 
     private void OnDisable()
@@ -58,10 +58,15 @@ public class CharacterMovement : MonoBehaviour
             m_RB.AddForce(Vector2.up * m_JumpStrength, ForceMode2D.Impulse);
         }
     }
+    private void Handle_JumpCanceled(InputAction.CallbackContext context)
+    {
+        if (m_RB.linearVelocityY > 0)
+            m_RB.linearVelocityY /= 2;
+    }
     #endregion
 
 
-	private void FixedUpdate()
+    private void FixedUpdate()
 	{
 		m_RB.linearVelocityX = m_MoveSpeed * m_InMove;
 
