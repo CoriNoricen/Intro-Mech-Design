@@ -1,3 +1,4 @@
+using System.Collections;
 using UnityEngine;
 using UnityEngine.InputSystem;
 
@@ -64,7 +65,6 @@ public class CharacterMovement : MonoBehaviour
             m_RB.linearVelocityY /= 2;
     }
     #endregion
-
 
     private void FixedUpdate()
 	{
