@@ -58,6 +58,11 @@ public class CharacterMovement : MonoBehaviour
         {
             m_RB.AddForce(Vector2.up * m_JumpStrength, ForceMode2D.Impulse);
         }
+        else
+        {
+            StopAllCoroutines();
+            StartCoroutine(JumpBuffer());
+        }
     }
     private void Handle_JumpCanceled(InputAction.CallbackContext context)
     {
@@ -65,6 +70,21 @@ public class CharacterMovement : MonoBehaviour
             m_RB.linearVelocityY /= 2;
     }
     #endregion
+
+    //too quick (jumping too high)
+    private IEnumerator JumpBuffer()
+    {
+        float t = 0;
+        while (t < 0.25)
+        {
+            if (m_IsGrounded)
+            {
+                m_RB.AddForce(Vector2.up * m_JumpStrength, ForceMode2D.Impulse);
+            }
+            t += Time.deltaTime;
+            yield return null;
+        }
+    }
 
     private void FixedUpdate()
 	{
