@@ -11,9 +11,90 @@ public class CharacterMovement : MonoBehaviour
 	[SerializeField] private LayerMask m_GroundLayer;
 	private float m_InMove;
     private PlayerControls m_ActionMap;
-    private bool m_IsGrounded;
-    [SerializeField] private float m_coyoteTimeThreshold = 0.4f;
-    private float m_coyoteTimeCounter;
+
+    //----------------------------------------------------------------------------------------------------------
+    //----------------------------------------------------------------------------------------------------------
+
+    #region Grounded variables
+    private bool _isGrounded;
+    private bool m_IsGrounded
+    {
+        get => _isGrounded;
+        set
+        {
+            switch (_isGrounded, value)
+            {
+                case (true, false):
+                    //Leaving ground but not by jumping
+                    if (m_RB.linearVelocityY > 0)
+                        m_JumpState = PlayerJumpState.Rising;
+                    else
+                        m_JumpState = PlayerJumpState.Falling;
+                    break;
+                case (false, true):
+                    //Landing on ground
+                    m_JumpState = PlayerJumpState.Landed;
+                    break;
+            }
+            //to keep track of previous state
+            _isGrounded = value;
+        }
+    }
+    #endregion
+
+    #region Player Jump States
+    private enum PlayerJumpState
+    {
+        Landed,
+        Rising,
+        Peak,
+        Falling
+    };
+    private PlayerJumpState _jumpState;
+    private PlayerJumpState m_JumpState
+    {
+        get => _jumpState;
+        set
+        {
+            //ensures mass is set properly (clamp faaling speed)
+            if (_jumpState == PlayerJumpState.Falling)
+                m_RB.mass /= 5;
+
+            _jumpState = value;
+            switch (_jumpState)
+            {
+                case (PlayerJumpState.Landed):
+                    //Player not jumping
+                    JumpLanded();
+                    break;
+                case (PlayerJumpState.Rising):
+                    //Player rising in jump
+                    JumpRising();
+                    break;
+                case (PlayerJumpState.Peak):
+                    //Player at peak of jump
+                    JumpPeak();
+                    break;
+                case (PlayerJumpState.Falling):
+                    //Player falling in jump
+                    JumpFalling();
+                    break;
+            }
+        }
+    }
+    #endregion
+
+    //coyote time variables
+    [SerializeField] private float m_CoyoteTimeThreshold = 0.4f;
+    private float m_CoyoteTimeBeginning = 0.0f;
+
+    //jump buffering variables
+    [SerializeField] private float m_JumpBufferThreshold = 0.4f;
+    private float m_JumpBufferBeginning = 0.0f;
+
+    //anti-gravity apex and early fall variables
+    private bool m_HasPeaked = false;
+    private bool m_AtPeak = false;
 
     private void Awake()
     {
@@ -56,52 +137,95 @@ public class CharacterMovement : MonoBehaviour
 
     private void Handle_JumpPerformed(InputAction.CallbackContext context)
     {
-        if ((m_IsGrounded || m_coyoteTimeCounter > 0) && m_RB.linearVelocityY <= 0)
-        {
-            m_RB.AddForce(Vector2.up * m_JumpStrength, ForceMode2D.Impulse);
+        //calculate if coyote jump should happen
+        float coyoteTime = Time.time;
+        float c = coyoteTime - m_CoyoteTimeBeginning;
 
-            m_coyoteTimeCounter = 0;
-        }
-        else
+        if (m_IsGrounded)
         {
-            StopAllCoroutines();
-            StartCoroutine(JumpBuffer());
+            m_RB.AddForce(Vector2.up * m_JumpStrength * m_RB.mass, ForceMode2D.Impulse);
+        }
+        else if (c <= m_CoyoteTimeThreshold)
+        {
+            m_RB.AddForce(Vector2.up * m_JumpStrength * m_RB.mass, ForceMode2D.Impulse);
+            m_JumpState = PlayerJumpState.Rising;
         }
     }
     private void Handle_JumpCanceled(InputAction.CallbackContext context)
     {
-        if (m_RB.linearVelocityY > 0)
+        //added to prevent slowed falling when spammed
+        if (m_JumpState == PlayerJumpState.Rising && m_AtPeak == false)
+        {
+            m_AtPeak = true;
+            m_JumpState = PlayerJumpState.Peak;
             m_RB.linearVelocityY /= 2;
+        }
     }
     #endregion
 
-    //too quick (jumping too high) - Could be because adding force twice?
-    private IEnumerator JumpBuffer()
+    #region Jump Functions
+    private void JumpRising()
     {
-        float t = 0;
-        while (t < 0.25)
+        StartCoroutine(StartPeak());
+    }
+
+    private IEnumerator StartPeak()
+    {
+        while (m_JumpState == PlayerJumpState.Rising)
         {
-            if (m_IsGrounded)
-            {
-                m_RB.AddForce(Vector2.up * m_JumpStrength, ForceMode2D.Impulse);
-                break;
-            }
-            t += Time.deltaTime;
+            if (m_RB.linearVelocityY < 1.0f)
+                m_JumpState = PlayerJumpState.Peak;
             yield return null;
         }
     }
 
-    private void Update()
+    private void JumpPeak()
     {
-        if (m_IsGrounded)
+        Debug.Log(m_JumpState);
+        m_HasPeaked = true;
+        m_RB.gravityScale *= 0.75f;
+
+        StartCoroutine(StartFalling());
+    }
+
+    private IEnumerator StartFalling()
+    {
+        while (m_JumpState == PlayerJumpState.Peak)
         {
-            m_coyoteTimeCounter = m_coyoteTimeThreshold;
+            if (m_RB.linearVelocityY < 0.0f) 
+                m_JumpState = PlayerJumpState.Falling;
+            yield return null;
+        }
+    }
+
+    private void JumpFalling()
+    {
+        m_RB.mass *= 5;
+
+        if (m_HasPeaked)
+        {
+            m_RB.gravityScale /= 0.75f;
+            m_HasPeaked = false;
         }
         else
         {
-            m_coyoteTimeCounter -= Time.deltaTime;
+            m_CoyoteTimeBeginning = Time.time;
         }
     }
+
+    private void JumpLanded()
+    {
+        //allows for varying jump heights again
+        m_AtPeak = false;
+
+        //buffer jump check
+        float bufferTime = Time.time;
+        if (m_JumpBufferBeginning - bufferTime <= m_JumpBufferThreshold)
+        {
+            //buffer jump
+        }
+    }
+    #endregion
 
     private void FixedUpdate()
 	{
