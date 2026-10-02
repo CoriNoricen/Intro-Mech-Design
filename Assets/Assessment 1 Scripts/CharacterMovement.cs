@@ -12,6 +12,8 @@ public class CharacterMovement : MonoBehaviour
 	private float m_InMove;
     private PlayerControls m_ActionMap;
     private bool m_IsGrounded;
+    [SerializeField] private float m_coyoteTimeThreshold = 0.4f;
+    private float m_coyoteTimeCounter;
 
     private void Awake()
     {
@@ -54,11 +56,11 @@ public class CharacterMovement : MonoBehaviour
 
     private void Handle_JumpPerformed(InputAction.CallbackContext context)
     {
-        if (m_IsGrounded)
+        if ((m_IsGrounded || m_coyoteTimeCounter > 0) && m_RB.linearVelocityY <= 0)
         {
             m_RB.AddForce(Vector2.up * m_JumpStrength, ForceMode2D.Impulse);
-            m_IsGrounded = false;
-            StopAllCoroutines();
+
+            m_coyoteTimeCounter = 0;
         }
         else
         {
@@ -82,9 +84,22 @@ public class CharacterMovement : MonoBehaviour
             if (m_IsGrounded)
             {
                 m_RB.AddForce(Vector2.up * m_JumpStrength, ForceMode2D.Impulse);
+                break;
             }
             t += Time.deltaTime;
             yield return null;
+        }
+    }
+
+    private void Update()
+    {
+        if (m_IsGrounded)
+        {
+            m_coyoteTimeCounter = m_coyoteTimeThreshold;
+        }
+        else
+        {
+            m_coyoteTimeCounter -= Time.deltaTime;
         }
     }
 
@@ -92,16 +107,6 @@ public class CharacterMovement : MonoBehaviour
 	{
 		m_RB.linearVelocityX = m_MoveSpeed * m_InMove;
 
-        //m_IsGrounded = Physics2D.Raycast(m_RaycastPosition.position, Vector2.down, 0.1f, m_GroundLayer);
-        if (!Physics2D.Raycast(m_RaycastPosition.position, Vector2.down, 0.1f, m_GroundLayer))
-            StartCoroutine(CoyoteTime());
-        else
-            m_IsGrounded = true;
+        m_IsGrounded = Physics2D.Raycast(m_RaycastPosition.position, Vector2.down, 0.1f, m_GroundLayer);
 	}
-
-    private IEnumerator CoyoteTime()
-    {
-        yield return new WaitForSeconds(2);
-        m_IsGrounded = false;
-    }
 }
