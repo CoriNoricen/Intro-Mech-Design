@@ -57,6 +57,8 @@ public class CharacterMovement : MonoBehaviour
         if (m_IsGrounded)
         {
             m_RB.AddForce(Vector2.up * m_JumpStrength, ForceMode2D.Impulse);
+            m_IsGrounded = false;
+            StopAllCoroutines();
         }
         else
         {
@@ -71,7 +73,7 @@ public class CharacterMovement : MonoBehaviour
     }
     #endregion
 
-    //too quick (jumping too high)
+    //too quick (jumping too high) - Could be because adding force twice?
     private IEnumerator JumpBuffer()
     {
         float t = 0;
@@ -90,6 +92,16 @@ public class CharacterMovement : MonoBehaviour
 	{
 		m_RB.linearVelocityX = m_MoveSpeed * m_InMove;
 
-        m_IsGrounded = Physics2D.Raycast(m_RaycastPosition.position, Vector2.down, 0.1f, m_GroundLayer);
+        //m_IsGrounded = Physics2D.Raycast(m_RaycastPosition.position, Vector2.down, 0.1f, m_GroundLayer);
+        if (!Physics2D.Raycast(m_RaycastPosition.position, Vector2.down, 0.1f, m_GroundLayer))
+            StartCoroutine(CoyoteTime());
+        else
+            m_IsGrounded = true;
 	}
+
+    private IEnumerator CoyoteTime()
+    {
+        yield return new WaitForSeconds(2);
+        m_IsGrounded = false;
+    }
 }

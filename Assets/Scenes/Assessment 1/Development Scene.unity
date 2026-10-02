@@ -2363,7 +2363,7 @@ GameObject:
   - component: {fileID: 1999057964}
   - component: {fileID: 1999057963}
   - component: {fileID: 1999057962}
-  m_Layer: 0
+  m_Layer: 3
   m_Name: SemiSolid
   m_TagString: Untagged
   m_Icon: {fileID: 0}
