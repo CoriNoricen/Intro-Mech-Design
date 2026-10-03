@@ -84,6 +84,31 @@ public class CharacterMovement : MonoBehaviour
     }
     #endregion
 
+    //May be deleted as may be unnecessary
+    #region Jump Buffering States
+    private bool _jumpBuffered;
+    private bool m_JumpBuffered
+    {
+        get => _jumpBuffered;
+        set
+        {
+            switch (_jumpBuffered, value)
+            {
+                case (false, true):
+                    //jumping while in the air
+                    
+                    break;
+                case (true, false):
+                    //jump no longer buffered
+
+                    break;
+            }
+            //to keep track of previous state
+            _jumpBuffered = value;
+        }
+    }
+    #endregion
+
     //coyote time variables
     [SerializeField] private float m_CoyoteTimeThreshold = 0.4f;
     private float m_CoyoteTimeBeginning = 0.0f;
@@ -91,6 +116,7 @@ public class CharacterMovement : MonoBehaviour
     //jump buffering variables
     [SerializeField] private float m_JumpBufferThreshold = 0.4f;
     private float m_JumpBufferBeginning = 0.0f;
+    private float m_JumpBufferEnd = 0.0f;
 
     //anti-gravity apex and early fall variables
     private bool m_HasPeaked = false;
@@ -143,6 +169,7 @@ public class CharacterMovement : MonoBehaviour
 
         if (m_IsGrounded)
         {
+            //chag=nge AddForce to setting Velocity?
             m_RB.AddForce(Vector2.up * m_JumpStrength * m_RB.mass, ForceMode2D.Impulse);
         }
         else if (c <= m_CoyoteTimeThreshold)
@@ -150,9 +177,17 @@ public class CharacterMovement : MonoBehaviour
             m_RB.AddForce(Vector2.up * m_JumpStrength * m_RB.mass, ForceMode2D.Impulse);
             m_JumpState = PlayerJumpState.Rising;
         }
+        else
+        {
+            //jump buffering
+            m_JumpBufferBeginning = Time.time;
+        }
     }
     private void Handle_JumpCanceled(InputAction.CallbackContext context)
     {
+        //calculate jump duration
+        m_JumpBufferEnd = Time.time;
+
         //added to prevent slowed falling when spammed
         if (m_JumpState == PlayerJumpState.Rising && m_AtPeak == false)
         {
@@ -220,10 +255,16 @@ public class CharacterMovement : MonoBehaviour
 
         //buffer jump check
         float bufferTime = Time.time;
-        if (m_JumpBufferBeginning - bufferTime <= m_JumpBufferThreshold)
+        if (bufferTime - m_JumpBufferBeginning <= m_JumpBufferThreshold)
         {
             //buffer jump
+            JumpBuffering();
         }
+    }
+
+    private void JumpBuffering()
+    {
+        //jump and start coroutine - may just make this function the coroutine unsure yet
     }
     #endregion
 
