@@ -3,14 +3,15 @@ using UnityEngine.InputSystem;
 
 public class CharacterHandling : MonoBehaviour
 {
-    //Use CharacterMovement m_InMove
-    private float m_InMove;
+    private CharacterMovement m_CharacterMovement;
     private PlayerControls m_ActionMap;
 
     
     private void Awake()
     {
         m_ActionMap = new PlayerControls();
+
+        m_CharacterMovement = GetComponent<CharacterMovement>();
     }
 
     #region Bindings
@@ -38,20 +39,20 @@ public class CharacterHandling : MonoBehaviour
     #region InputFunctions
     private void Handle_MovePerformed(InputAction.CallbackContext context)
     {
-        m_InMove = context.ReadValue<float>();
+        m_CharacterMovement.MovePerformed(context.ReadValue<float>());
     }
     private void Handle_MoveCancelled(InputAction.CallbackContext context)
     {
-        m_InMove = 0f;
+        m_CharacterMovement.MoveCancelled();
     }
 
     private void Handle_JumpPerformed(InputAction.CallbackContext context)
     {
-        //JumpPerformed()
+        m_CharacterMovement.JumpPerformed();
     }
     private void Handle_JumpCanceled(InputAction.CallbackContext context)
     {
-        //JumpCanceled()
+        m_CharacterMovement.JumpCanceled();
     }
     #endregion
 }

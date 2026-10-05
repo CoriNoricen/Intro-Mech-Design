@@ -1,11 +1,25 @@
+using System.Collections;
+using UnityEditor;
 using UnityEngine;
 using UnityEngine.InputSystem;
 
 public class JumpStates : MonoBehaviour
 {
+    private Rigidbody2D m_RB;
+    private MovementMech m_MovementMech;
+
+    [SerializeField] private Transform m_RaycastPosition;
+    [SerializeField] private LayerMask m_GroundLayer;
+
+    private void Awake()
+    {
+        m_RB = GetComponent<Rigidbody2D>();
+        m_MovementMech = GetComponent<MovementMech>();
+    }
+
     #region Grounded variables
     private bool _isGrounded;
-    public bool m_IsGrounded
+    private bool m_IsGrounded
     {
         get => _isGrounded;
         set
@@ -14,10 +28,10 @@ public class JumpStates : MonoBehaviour
             {
                 case (true, false):
                     //Leaving ground but not by jumping
-                    //if (m_RB.linearVelocityY > 0)
-                    //    m_JumpState = PlayerJumpState.Rising;
-                    //else
-                    //    m_JumpState = PlayerJumpState.Falling;
+                    if (m_RB.linearVelocityY > 0)
+                        m_JumpState = PlayerJumpState.Rising;
+                    else
+                        m_JumpState = PlayerJumpState.Falling;
                     break;
                 case (false, true):
                     //Landing on ground
@@ -44,31 +58,75 @@ public class JumpStates : MonoBehaviour
         get => _jumpState;
         set
         {
-            //ensures mass is set properly (clamp faaling speed)
-            //if (_jumpState == PlayerJumpState.Falling)
-            //    m_RB.mass /= 5;
+            //ensures mass is set properly (clamp falling speed)
+            if (_jumpState == PlayerJumpState.Falling)
+                m_RB.mass /= 5;
 
             _jumpState = value;
             switch (_jumpState)
             {
                 case (PlayerJumpState.Landed):
                     //Player not jumping
-                    //JumpLanded();
+                    JumpLanded();
                     break;
                 case (PlayerJumpState.Rising):
                     //Player rising in jump
-                    //JumpRising();
+                    JumpRising();
                     break;
                 case (PlayerJumpState.Peak):
                     //Player at peak of jump
-                    //JumpPeak();
+                    JumpPeak();
                     break;
                 case (PlayerJumpState.Falling):
                     //Player falling in jump
-                    //JumpFalling();
+                    JumpFalling();
                     break;
             }
         }
+    }
+    #endregion
+
+    #region Jump Functions
+    private void JumpRising()
+    {
+        StartCoroutine(StartPeak());
+    }
+
+    private IEnumerator StartPeak()
+    {
+        while (m_JumpState == PlayerJumpState.Rising)
+        {
+            if (m_RB.linearVelocityY < 1.0f)
+                m_JumpState = PlayerJumpState.Peak;
+            yield return null;
+        }
+    }
+
+    private void JumpPeak()
+    {
+        m_MovementMech.JumpPeak();
+
+        StartCoroutine(StartFalling());
+    }
+
+    private IEnumerator StartFalling()
+    {
+        while (m_JumpState == JumpStates.PlayerJumpState.Peak)
+        {
+            if (m_RB.linearVelocityY < 0.0f)
+                m_JumpState = JumpStates.PlayerJumpState.Falling;
+            yield return null;
+        }
+    }
+
+    private void JumpFalling()
+    {
+        m_MovementMech.JumpFalling();
+    }
+
+    private void JumpLanded()
+    {
+        m_MovementMech.JumpLanded();
     }
     #endregion
 
@@ -96,4 +154,9 @@ public class JumpStates : MonoBehaviour
         }
     }
     #endregion
+
+    private void FixedUpdate()
+    {
+        m_IsGrounded = Physics2D.Raycast(m_RaycastPosition.position, Vector2.down, 0.1f, m_GroundLayer);
+    }
 }
