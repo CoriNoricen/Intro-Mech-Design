@@ -1,0 +1,57 @@
+using UnityEngine;
+using UnityEngine.InputSystem;
+
+public class CharacterHandling : MonoBehaviour
+{
+    //Use CharacterMovement m_InMove
+    private float m_InMove;
+    private PlayerControls m_ActionMap;
+
+    
+    private void Awake()
+    {
+        m_ActionMap = new PlayerControls();
+    }
+
+    #region Bindings
+    private void OnEnable()
+    {
+        m_ActionMap.Enable();
+
+        m_ActionMap.Default.MoveHoriz.performed += Handle_MovePerformed;
+        m_ActionMap.Default.MoveHoriz.canceled += Handle_MoveCancelled;
+        m_ActionMap.Default.Jump.performed += Handle_JumpPerformed;
+        m_ActionMap.Default.Jump.canceled += Handle_JumpCanceled;
+    }
+
+    private void OnDisable()
+    {
+        m_ActionMap.Disable();
+
+        m_ActionMap.Default.MoveHoriz.performed -= Handle_MovePerformed;
+        m_ActionMap.Default.MoveHoriz.canceled -= Handle_MoveCancelled;
+        m_ActionMap.Default.Jump.performed -= Handle_JumpPerformed;
+        m_ActionMap.Default.Jump.canceled -= Handle_JumpCanceled;
+    }
+    #endregion
+
+    #region InputFunctions
+    private void Handle_MovePerformed(InputAction.CallbackContext context)
+    {
+        m_InMove = context.ReadValue<float>();
+    }
+    private void Handle_MoveCancelled(InputAction.CallbackContext context)
+    {
+        m_InMove = 0f;
+    }
+
+    private void Handle_JumpPerformed(InputAction.CallbackContext context)
+    {
+        //JumpPerformed()
+    }
+    private void Handle_JumpCanceled(InputAction.CallbackContext context)
+    {
+        //JumpCanceled()
+    }
+    #endregion
+}
