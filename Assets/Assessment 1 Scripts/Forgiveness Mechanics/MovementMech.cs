@@ -5,19 +5,23 @@ public class MovementMech : MonoBehaviour
     #region variables
     private Rigidbody2D m_RB;
 
-    //coyote time variables
+    //Anti-gravity and Early fall Variables
+    private bool m_HasPeaked = false;
+    public bool m_AtPeak = false;
+
+    [Header("Coyote Time Variables")]
     [SerializeField] private float m_CoyoteTimeThreshold = 0.4f;
     private float m_CoyoteTimeBeginning = 0.0f;
 
-    //jump buffering variables
+    [Header("Jump Buffering Variables")]
     [SerializeField] private float m_JumpBufferThreshold = 0.4f;
     private float m_JumpBufferBeginning = 0.0f;
     private float m_JumpBufferEnd = 0.0f;
 
-    //anti-gravity apex and early fall variables
-    private bool m_HasPeaked = false;
-    public bool m_AtPeak = false;
+
     #endregion
+
+    //-------------------------------------------------------------------------
 
     private void Awake()
     {
@@ -30,7 +34,7 @@ public class MovementMech : MonoBehaviour
         float coyoteTime = Time.time;
         coyoteTime -= m_CoyoteTimeBeginning;
 
-        return coyoteTime - m_CoyoteTimeThreshold >= 0.0f;
+          return coyoteTime - m_CoyoteTimeThreshold <= 0.0f;
     }
 
     public void SetJumpBufferTimes(int bufferNum = 0)
@@ -46,6 +50,7 @@ public class MovementMech : MonoBehaviour
         }
     }
 
+    #region Jump States
     public void JumpRising()
     {
         
@@ -59,12 +64,12 @@ public class MovementMech : MonoBehaviour
 
     public void JumpFalling()
     {
+        Debug.Log(0);
         m_RB.mass *= 5;
 
         if (m_HasPeaked)
         {
             m_RB.gravityScale /= 0.75f;
-            m_HasPeaked = false;
         }
         else
         {
@@ -76,6 +81,7 @@ public class MovementMech : MonoBehaviour
     {
         //allows for varying jump heights again
         m_AtPeak = false;
+        m_HasPeaked = false;
 
         //buffer jump check
         float bufferTime = Time.time;
@@ -85,4 +91,5 @@ public class MovementMech : MonoBehaviour
             //JumpBuffering();
         }
     }
+    #endregion
 }

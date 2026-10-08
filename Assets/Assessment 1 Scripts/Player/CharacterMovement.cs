@@ -9,6 +9,10 @@ public class CharacterMovement : MonoBehaviour
 
 	private Rigidbody2D m_RB;
 
+    //killable coroutine variables
+    private Coroutine m_CMove;
+    private bool m_IsMoveActive;
+
 	[SerializeField] private float m_MoveSpeed, m_JumpStrength;
 	private float m_InMove;
 
@@ -21,14 +25,28 @@ public class CharacterMovement : MonoBehaviour
     }
 
     #region InputFunctions
-    public void MovePerformed(float direction)
+    public void SetMovement(float direction)
     {
         m_InMove = direction;
+
+        if (m_InMove == 0)
+            m_IsMoveActive = false;
+        else
+        {
+            if (m_IsMoveActive) { return; }
+
+            m_IsMoveActive = true;
+            m_CMove = StartCoroutine(C_MoveUpdate());
+        }
     }
 
-    public void MoveCancelled()
+    private IEnumerator C_MoveUpdate()
     {
-        m_InMove = 0f;
+        while (m_IsMoveActive)
+        {
+            yield return new WaitForFixedUpdate();
+            m_RB.linearVelocityX = m_MoveSpeed * m_InMove;
+        }
     }
 
     public void JumpPerformed()
@@ -63,9 +81,4 @@ public class CharacterMovement : MonoBehaviour
         }
     }
     #endregion
-
-    private void FixedUpdate()
-	{
-		m_RB.linearVelocityX = m_MoveSpeed * m_InMove;
-	}
 }

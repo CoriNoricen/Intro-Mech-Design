@@ -39,11 +39,11 @@ public class CharacterHandling : MonoBehaviour
     #region InputFunctions
     private void Handle_MovePerformed(InputAction.CallbackContext context)
     {
-        m_CharacterMovement.MovePerformed(context.ReadValue<float>());
+        m_CharacterMovement.SetMovement(context.ReadValue<float>());
     }
     private void Handle_MoveCancelled(InputAction.CallbackContext context)
     {
-        m_CharacterMovement.MoveCancelled();
+        m_CharacterMovement.SetMovement(0);
     }
 
     private void Handle_JumpPerformed(InputAction.CallbackContext context)

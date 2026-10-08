@@ -8,14 +8,13 @@ public class JumpStates : MonoBehaviour
     private Rigidbody2D m_RB;
     private MovementMech m_MovementMech;
 
+    //for raycasting
     [SerializeField] private Transform m_RaycastPosition;
     [SerializeField] private LayerMask m_GroundLayer;
 
-    private void Awake()
-    {
-        m_RB = GetComponent<Rigidbody2D>();
-        m_MovementMech = GetComponent<MovementMech>();
-    }
+    //killable coroutine variables
+    private Coroutine m_CMove;
+    private bool m_IsJumpActive;
 
     #region Grounded variables
     private bool _isGrounded;
@@ -86,10 +85,36 @@ public class JumpStates : MonoBehaviour
     }
     #endregion
 
+    private void Awake()
+    {
+        m_RB = GetComponent<Rigidbody2D>();
+        m_MovementMech = GetComponent<MovementMech>();
+
+        if (!m_IsJumpActive)
+        {
+            m_IsJumpActive = true;
+            m_CMove = StartCoroutine(C_JumpUpdate());
+        }
+    }
+
     #region Jump Functions
     private void JumpRising()
     {
+        m_MovementMech.JumpRising();
         StartCoroutine(StartPeak());
+
+        //kill coroutine
+        m_IsJumpActive = false;
+    }
+
+    private IEnumerator C_JumpUpdate()
+    {
+        Debug.Log(1);
+        while (m_IsJumpActive)
+        {
+            yield return new WaitForFixedUpdate();
+            m_IsGrounded = Physics2D.Raycast(m_RaycastPosition.position, Vector2.down, 0.1f, m_GroundLayer);
+        }
     }
 
     private IEnumerator StartPeak()
@@ -121,6 +146,13 @@ public class JumpStates : MonoBehaviour
 
     private void JumpFalling()
     {
+        //restart ground coroutine
+        if (!m_IsJumpActive)
+        {
+            m_IsJumpActive = true;
+            m_CMove = StartCoroutine(C_JumpUpdate());
+        }
+
         m_MovementMech.JumpFalling();
     }
 
@@ -154,9 +186,4 @@ public class JumpStates : MonoBehaviour
         }
     }
     #endregion
-
-    private void FixedUpdate()
-    {
-        m_IsGrounded = Physics2D.Raycast(m_RaycastPosition.position, Vector2.down, 0.1f, m_GroundLayer);
-    }
 }
