@@ -53,12 +53,11 @@ public class CharacterMovement : MonoBehaviour
     {
         if (m_JS.m_JumpState == JumpStates.PlayerJumpState.Landed)
         {
-            //change AddForce to setting Velocity?
-            m_RB.AddForce(Vector2.up * m_JumpStrength * m_RB.mass, ForceMode2D.Impulse);
+            m_RB.linearVelocityY = Vector2.up.y * m_JumpStrength;
         }
         else if (m_MovementMech.IsInCoyoteTime())
         {
-            m_RB.AddForce(Vector2.up * m_JumpStrength * m_RB.mass, ForceMode2D.Impulse);
+            m_RB.linearVelocityY = Vector2.up.y * m_JumpStrength;
             m_JS.m_JumpState = JumpStates.PlayerJumpState.Rising;
         }
         else

@@ -65,7 +65,7 @@ public class MovementMech : MonoBehaviour
     public void JumpFalling()
     {
         Debug.Log(0);
-        m_RB.mass *= 5;
+        //m_RB.mass *= 5;
 
         if (m_HasPeaked)
         {

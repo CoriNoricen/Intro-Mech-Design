@@ -3,6 +3,8 @@ using UnityEngine.InputSystem;
 
 public class CharacterHandling : MonoBehaviour
 {
+    [SerializeField] private LayerMask m_InteractLayer;
+
     private CharacterMovement m_CharacterMovement;
     private PlayerControls m_ActionMap;
 
@@ -21,8 +23,11 @@ public class CharacterHandling : MonoBehaviour
 
         m_ActionMap.Default.MoveHoriz.performed += Handle_MovePerformed;
         m_ActionMap.Default.MoveHoriz.canceled += Handle_MoveCancelled;
+
         m_ActionMap.Default.Jump.performed += Handle_JumpPerformed;
         m_ActionMap.Default.Jump.canceled += Handle_JumpCanceled;
+
+        m_ActionMap.Default.Interact.performed += Handle_InteractPerformed;
     }
 
     private void OnDisable()
@@ -31,8 +36,11 @@ public class CharacterHandling : MonoBehaviour
 
         m_ActionMap.Default.MoveHoriz.performed -= Handle_MovePerformed;
         m_ActionMap.Default.MoveHoriz.canceled -= Handle_MoveCancelled;
+
         m_ActionMap.Default.Jump.performed -= Handle_JumpPerformed;
         m_ActionMap.Default.Jump.canceled -= Handle_JumpCanceled;
+
+        m_ActionMap.Default.Interact.performed += Handle_InteractPerformed;
     }
     #endregion
 
@@ -53,6 +61,16 @@ public class CharacterHandling : MonoBehaviour
     private void Handle_JumpCanceled(InputAction.CallbackContext context)
     {
         m_CharacterMovement.JumpCanceled();
+    }
+
+    private void Handle_InteractPerformed(InputAction.CallbackContext context)
+    {
+        Collider2D col = Physics2D.OverlapCircle(transform.position, 1, m_InteractLayer);
+
+        if (col != null && col.transform.root.TryGetComponent<IInteractable>(out var interactable))
+        {
+            interactable.Interact(gameObject);
+        }
     }
     #endregion
 }

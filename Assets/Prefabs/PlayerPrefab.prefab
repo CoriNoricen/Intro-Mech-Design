@@ -92,6 +92,9 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 6bd95a4091b0eb444816f245c5fc9125, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::CharacterHandling
+  m_InteractLayer:
+    serializedVersion: 2
+    m_Bits: 64
 --- !u!114 &929667974029550097
 MonoBehaviour:
   m_ObjectHideFlags: 0

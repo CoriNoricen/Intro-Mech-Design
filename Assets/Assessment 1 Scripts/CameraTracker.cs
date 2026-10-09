@@ -15,6 +15,6 @@ public class CameraTracker : MonoBehaviour
 
         gameObject.transform.position = new Vector3(
             Mathf.Lerp(gameObject.transform.position.x, m_PlayerRef.transform.position.x, Time.deltaTime * 3),
-            Mathf.Lerp(gameObject.transform.position.y, m_PlayerRef.transform.position.y, Time.deltaTime * 3), -10);
+            Mathf.Lerp(gameObject.transform.position.y, m_PlayerRef.transform.position.y + 1, Time.deltaTime * 3), -10);
     }
 }
