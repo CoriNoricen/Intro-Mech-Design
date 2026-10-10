@@ -12,10 +12,10 @@ public class PlayerManager : MonoBehaviour
     // Start is called once before the first execution of Update after the MonoBehaviour is created
     void Start()
     {
-        m_PlayerRef = Instantiate(m_PlayerPrefab, EntityHealth.m_RespawnLocation, Quaternion.identity);
+        m_PlayerRef = Instantiate(m_PlayerPrefab, HealthComponent.m_RespawnLocation, Quaternion.identity);
         m_PlayerRef.GetComponent<CharacterInit>().init();
 
-        Vector3 camPos = new Vector3(EntityHealth.m_RespawnLocation.x, EntityHealth.m_RespawnLocation.y, -10);
+        Vector3 camPos = new Vector3(HealthComponent.m_RespawnLocation.x, HealthComponent.m_RespawnLocation.y, -10);
         m_CameraRef = Instantiate(m_CameraPrefab, camPos, Quaternion.identity);
     }
 }
