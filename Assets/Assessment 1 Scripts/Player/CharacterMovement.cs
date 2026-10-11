@@ -13,8 +13,12 @@ public class CharacterMovement : MonoBehaviour
     private Coroutine m_CMove;
     private bool m_IsMoveActive;
 
+    //movement variables
 	[SerializeField] private float m_MoveSpeed, m_JumpStrength;
 	private float m_InMove;
+
+    //variable jump height
+    private float m_MoveJumpModifier = 1.0f;
 
     private void Awake()
     {
@@ -30,11 +34,15 @@ public class CharacterMovement : MonoBehaviour
         m_InMove = direction;
 
         if (m_InMove == 0)
+        {
+            m_MoveJumpModifier = 1.0f;
             m_IsMoveActive = false;
+        }
         else
         {
             if (m_IsMoveActive) { return; }
 
+            m_MoveJumpModifier = 1.2f;
             m_IsMoveActive = true;
             m_CMove = StartCoroutine(C_MoveUpdate());
         }
@@ -49,15 +57,19 @@ public class CharacterMovement : MonoBehaviour
         }
     }
 
-    public void JumpPerformed()
+    /// <summary>
+    /// For when jump is performed. Divider is used for jump buffering
+    /// </summary>
+    /// <param name="divider"></param>
+    public void JumpPerformed(int divider = 1)
     {
         if (m_JS.m_JumpState == JumpStates.PlayerJumpState.Landed)
         {
-            m_RB.linearVelocityY = Vector2.up.y * m_JumpStrength;
+            m_RB.linearVelocityY = Vector2.up.y * m_JumpStrength * m_MoveJumpModifier / divider;
         }
         else if (m_MovementMech.IsInCoyoteTime())
         {
-            m_RB.linearVelocityY = Vector2.up.y * m_JumpStrength;
+            m_RB.linearVelocityY = Vector2.up.y * m_JumpStrength * m_MoveJumpModifier;
             m_JS.m_JumpState = JumpStates.PlayerJumpState.Rising;
         }
         else
@@ -68,7 +80,7 @@ public class CharacterMovement : MonoBehaviour
     }
     public void JumpCanceled()
     {
-        //calculate jump duration
+        //set jump buffer
         m_MovementMech.SetJumpBufferTimes(1);
 
         //added to prevent slowed falling when spammed

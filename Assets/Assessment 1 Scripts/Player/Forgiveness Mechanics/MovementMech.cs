@@ -1,8 +1,10 @@
+using Unity.VisualScripting;
 using UnityEngine;
 
 public class MovementMech : MonoBehaviour
 {
     #region variables
+    private CharacterMovement m_CM;
     private Rigidbody2D m_RB;
 
     //Anti-gravity and Early fall Variables
@@ -14,10 +16,12 @@ public class MovementMech : MonoBehaviour
     private float m_CoyoteTimeBeginning = 0.0f;
 
     [Header("Jump Buffering Variables")]
-    [SerializeField] private float m_JumpBufferThreshold = 0.4f;
-    private float m_JumpBufferBeginning = 0.0f;
-    private float m_JumpBufferEnd = 0.0f;
+    [SerializeField] private float m_JumpBufferThreshold = 0.2f;
+    private float m_JumpBufferBeginning = -4.0f;
+    private bool m_JumpBufferEnded = false;
 
+    [Header("Clamp Falling Speed Variables")]
+    [SerializeField] private float m_GravityIncrease = 2;
 
     #endregion
 
@@ -25,6 +29,8 @@ public class MovementMech : MonoBehaviour
 
     private void Awake()
     {
+        m_CM = GetComponent<CharacterMovement>();
+        
         m_RB = GetComponent<Rigidbody2D>();
     }
 
@@ -45,7 +51,7 @@ public class MovementMech : MonoBehaviour
                 m_JumpBufferBeginning = Time.time;
                 break;
             case 1:
-                m_JumpBufferEnd = Time.time;
+                m_JumpBufferEnded = true;
                 break;
         }
     }
@@ -64,9 +70,10 @@ public class MovementMech : MonoBehaviour
 
     public void JumpFalling()
     {
-        Debug.Log(0);
-        //m_RB.mass *= 5;
+        //reset jump buffer
+        m_JumpBufferEnded = false;
 
+        //for coyote time and anti-gravity apex
         if (m_HasPeaked)
         {
             m_RB.gravityScale /= 0.75f;
@@ -75,6 +82,9 @@ public class MovementMech : MonoBehaviour
         {
             m_CoyoteTimeBeginning = Time.time;
         }
+
+        //for Clamp Falling Speed
+        m_RB.gravityScale *= m_GravityIncrease;
     }
 
     public void JumpLanded()
@@ -87,9 +97,21 @@ public class MovementMech : MonoBehaviour
         float bufferTime = Time.time;
         if (bufferTime - m_JumpBufferBeginning <= m_JumpBufferThreshold)
         {
-            //buffer jump
-            //JumpBuffering();
+            if (m_JumpBufferEnded)
+                //buffer jump with no height
+                m_CM.JumpPerformed(2);
+            else
+                //buffer jump
+                m_CM.JumpPerformed();
         }
+
+        //reset jump buffer
+        m_JumpBufferEnded = false;
+
+        //reset Clamp Falling Speed
+        if (m_RB.gravityScale > 1)
+            m_RB.gravityScale /= m_GravityIncrease;
+        //TODO FIX gravity isn't consistent ---------------------------------------------------------------------------------------
     }
     #endregion
 }
