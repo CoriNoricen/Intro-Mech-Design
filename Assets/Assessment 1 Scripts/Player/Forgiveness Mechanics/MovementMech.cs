@@ -20,8 +20,12 @@ public class MovementMech : MonoBehaviour
     private float m_JumpBufferBeginning = -4.0f;
     private bool m_JumpBufferEnded = false;
 
+    //STILL NEED TO CLAMP THE SPEED
     [Header("Clamp Falling Speed Variables")]
     [SerializeField] private float m_GravityIncrease = 2;
+    private float m_GravityScale;
+
+    public float m_SpeedApexModifier = 2;
 
     #endregion
 
@@ -32,6 +36,8 @@ public class MovementMech : MonoBehaviour
         m_CM = GetComponent<CharacterMovement>();
         
         m_RB = GetComponent<Rigidbody2D>();
+
+        m_GravityScale = m_RB.gravityScale;
     }
 
     public bool IsInCoyoteTime()
@@ -40,7 +46,7 @@ public class MovementMech : MonoBehaviour
         float coyoteTime = Time.time;
         coyoteTime -= m_CoyoteTimeBeginning;
 
-          return coyoteTime - m_CoyoteTimeThreshold <= 0.0f;
+        return coyoteTime - m_CoyoteTimeThreshold <= 0.0f;
     }
 
     public void SetJumpBufferTimes(int bufferNum = 0)
@@ -59,7 +65,12 @@ public class MovementMech : MonoBehaviour
     #region Jump States
     public void JumpRising()
     {
-        
+        //reset Clamp Falling Speed
+        if (m_RB.gravityScale > 1)
+            m_RB.gravityScale = m_GravityScale;
+
+        //Speed Apex
+        m_SpeedApexModifier *= 3;
     }
 
     public void JumpPeak()
@@ -80,6 +91,7 @@ public class MovementMech : MonoBehaviour
         }
         else
         {
+            Debug.Log($"called {Time.time}");
             m_CoyoteTimeBeginning = Time.time;
         }
 
@@ -92,6 +104,10 @@ public class MovementMech : MonoBehaviour
         //allows for varying jump heights again
         m_AtPeak = false;
         m_HasPeaked = false;
+
+        //Speed Apex Reset
+        if (m_SpeedApexModifier > 2)
+            m_SpeedApexModifier /= 3;
 
         //buffer jump check
         float bufferTime = Time.time;
@@ -110,8 +126,7 @@ public class MovementMech : MonoBehaviour
 
         //reset Clamp Falling Speed
         if (m_RB.gravityScale > 1)
-            m_RB.gravityScale /= m_GravityIncrease;
-        //TODO FIX gravity isn't consistent ---------------------------------------------------------------------------------------
+            m_RB.gravityScale = m_GravityScale;
     }
     #endregion
 }

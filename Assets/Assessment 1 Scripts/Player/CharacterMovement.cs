@@ -8,6 +8,8 @@ public class CharacterMovement : MonoBehaviour
     private MovementMech m_MovementMech;
 
 	private Rigidbody2D m_RB;
+    //physics materials
+    [SerializeField] private PhysicsMaterial2D[] m_PhysicsMaterial;
 
     //killable coroutine variables
     private Coroutine m_CMove;
@@ -37,6 +39,8 @@ public class CharacterMovement : MonoBehaviour
         {
             m_MoveJumpModifier = 1.0f;
             m_IsMoveActive = false;
+
+            m_RB.sharedMaterial = m_PhysicsMaterial[1];
         }
         else
         {
@@ -44,6 +48,9 @@ public class CharacterMovement : MonoBehaviour
 
             m_MoveJumpModifier = 1.2f;
             m_IsMoveActive = true;
+
+            m_RB.sharedMaterial = m_PhysicsMaterial[0];
+
             m_CMove = StartCoroutine(C_MoveUpdate());
         }
     }
@@ -53,7 +60,14 @@ public class CharacterMovement : MonoBehaviour
         while (m_IsMoveActive)
         {
             yield return new WaitForFixedUpdate();
-            m_RB.linearVelocityX = m_MoveSpeed * m_InMove;
+            m_RB.AddForceX(m_MoveSpeed * m_InMove * m_MovementMech.m_SpeedApexModifier);
+
+            if (Mathf.Abs(m_RB.linearVelocityX) >= m_MoveSpeed)
+            {
+                m_RB.linearVelocityX = m_RB.linearVelocityX > 0 ? m_MoveSpeed : -m_MoveSpeed;
+            }
+
+
         }
     }
 

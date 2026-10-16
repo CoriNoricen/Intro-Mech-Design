@@ -113,7 +113,7 @@ public class JumpStates : MonoBehaviour
         while (m_IsJumpActive)
         {
             yield return new WaitForFixedUpdate();
-            m_IsGrounded = Physics2D.Raycast(m_RaycastPosition.position, Vector2.down, 0.1f, m_GroundLayer);
+            m_IsGrounded = Physics2D.OverlapBox(m_RaycastPosition.position, new Vector2(1, 0.25f), 0f, m_GroundLayer);
         }
     }
 
@@ -162,28 +162,19 @@ public class JumpStates : MonoBehaviour
     }
     #endregion
 
-    //May be deleted as may be unnecessary
-    #region Jump Buffering States
-    private bool _jumpBuffered;
-    public bool m_JumpBuffered
+
+    private void OnDrawGizmos()
     {
-        get => _jumpBuffered;
-        set
+        if (m_IsGrounded)
         {
-            switch (_jumpBuffered, value)
-            {
-                case (false, true):
-                    //jumping while in the air
-
-                    break;
-                case (true, false):
-                    //jump no longer buffered
-
-                    break;
-            }
-            //to keep track of previous state
-            _jumpBuffered = value;
+            Gizmos.color = Color.red;
         }
+        else
+        {
+            Gizmos.color = Color.yellow;
+        }
+
+        Gizmos.DrawCube(m_RaycastPosition.position, new Vector2(1, 0.25f));
     }
-    #endregion
+
 }
