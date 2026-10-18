@@ -1,3 +1,4 @@
+using System.Collections;
 using Unity.VisualScripting;
 using UnityEngine;
 
@@ -20,12 +21,15 @@ public class MovementMech : MonoBehaviour
     private float m_JumpBufferBeginning = -4.0f;
     private bool m_JumpBufferEnded = false;
 
-    //STILL NEED TO CLAMP THE SPEED
     [Header("Clamp Falling Speed Variables")]
-    [SerializeField] private float m_GravityIncrease = 2;
+    [SerializeField] private float m_GravityIncrease = 2, m_FallSpeed;
     private float m_GravityScale;
+    private Coroutine m_CFall;
+    private bool m_IsFalling;
 
-    public float m_SpeedApexModifier = 2;
+    [Header("Speed Apex Medifier Variables")]
+    public float m_SpeedApexModifier = 3;
+    private float m_BaseSpeedApexModifier;
 
     #endregion
 
@@ -38,6 +42,7 @@ public class MovementMech : MonoBehaviour
         m_RB = GetComponent<Rigidbody2D>();
 
         m_GravityScale = m_RB.gravityScale;
+        m_BaseSpeedApexModifier = m_SpeedApexModifier;
     }
 
     public bool IsInCoyoteTime()
@@ -62,6 +67,21 @@ public class MovementMech : MonoBehaviour
         }
     }
 
+    private IEnumerator C_ClampFallSpeedUpdate()
+    {
+        while (m_IsFalling)
+        {
+            yield return new WaitForFixedUpdate();
+
+            if (m_RB.linearVelocityY <= -m_FallSpeed)
+            {
+                m_RB.linearVelocityY = -m_FallSpeed;
+                Debug.Log("Clamped");
+            }
+        }
+        Debug.Log("Stopped");
+    }
+
     #region Jump States
     public void JumpRising()
     {
@@ -70,7 +90,7 @@ public class MovementMech : MonoBehaviour
             m_RB.gravityScale = m_GravityScale;
 
         //Speed Apex
-        m_SpeedApexModifier *= 3;
+        m_SpeedApexModifier *= 2;
     }
 
     public void JumpPeak()
@@ -97,17 +117,23 @@ public class MovementMech : MonoBehaviour
 
         //for Clamp Falling Speed
         m_RB.gravityScale *= m_GravityIncrease;
+        //begin coroutine to clamp falling speed
+        m_IsFalling = true;
+        m_CFall = StartCoroutine(C_ClampFallSpeedUpdate());
     }
 
     public void JumpLanded()
     {
+        //stops clamping fall speed
+        m_IsFalling = false;
+
         //allows for varying jump heights again
         m_AtPeak = false;
         m_HasPeaked = false;
 
         //Speed Apex Reset
-        if (m_SpeedApexModifier > 2)
-            m_SpeedApexModifier /= 3;
+        if (m_SpeedApexModifier > m_BaseSpeedApexModifier)
+            m_SpeedApexModifier /= 2;
 
         //buffer jump check
         float bufferTime = Time.time;

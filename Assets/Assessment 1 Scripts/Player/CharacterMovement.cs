@@ -4,23 +4,27 @@ using UnityEngine.InputSystem;
 
 public class CharacterMovement : MonoBehaviour
 {
+    #region variables
     private JumpStates m_JS;
     private MovementMech m_MovementMech;
 
 	private Rigidbody2D m_RB;
     //physics materials
-    [SerializeField] private PhysicsMaterial2D[] m_PhysicsMaterial;
+    [SerializeField] private PhysicsMaterial2D[] m_PhysicsMaterial = { null, null };
+    //ground layers
+    [SerializeField] private LayerMask m_InteractLayer, m_PhaseableLayer;
 
     //killable coroutine variables
     private Coroutine m_CMove;
     private bool m_IsMoveActive;
 
     //movement variables
-	[SerializeField] private float m_MoveSpeed, m_JumpStrength;
+	[SerializeField] private float m_MoveSpeed = 5, m_JumpStrength = 10;
 	private float m_InMove;
 
     //variable jump height
     private float m_MoveJumpModifier = 1.0f;
+    #endregion
 
     private void Awake()
     {
@@ -66,8 +70,6 @@ public class CharacterMovement : MonoBehaviour
             {
                 m_RB.linearVelocityX = m_RB.linearVelocityX > 0 ? m_MoveSpeed : -m_MoveSpeed;
             }
-
-
         }
     }
 
@@ -103,6 +105,27 @@ public class CharacterMovement : MonoBehaviour
             m_MovementMech.m_AtPeak = true;
             m_JS.m_JumpState = JumpStates.PlayerJumpState.Peak;
             m_RB.linearVelocityY /= 2;
+        }
+    }
+
+    public void InteractPerformed()
+    {
+        Collider2D col = Physics2D.OverlapCircle(transform.position, 1, m_InteractLayer);
+
+        if (col != null && col.transform.root.TryGetComponent<IInteractable>(out var interactable))
+        {
+            interactable.Interact(gameObject);
+        }
+    }
+
+    public void CrouchPerformed()
+    {
+        Collider2D col = Physics2D.OverlapCircle(new Vector2(transform.position.x, transform.position.y - 0.3f), 0.25f, m_PhaseableLayer);
+
+        if (m_JS.m_JumpState == JumpStates.PlayerJumpState.Landed && 
+            col != null && col.gameObject.TryGetComponent<IPhaseable>(out var phaseable))
+        {
+            phaseable.RemoveCollision(gameObject);
         }
     }
     #endregion

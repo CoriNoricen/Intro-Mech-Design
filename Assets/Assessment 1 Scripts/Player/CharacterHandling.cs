@@ -3,11 +3,8 @@ using UnityEngine.InputSystem;
 
 public class CharacterHandling : MonoBehaviour
 {
-    [SerializeField] private LayerMask m_InteractLayer;
-
     private CharacterMovement m_CharacterMovement;
     private PlayerControls m_ActionMap;
-
     
     private void Awake()
     {
@@ -28,6 +25,8 @@ public class CharacterHandling : MonoBehaviour
         m_ActionMap.Default.Jump.canceled += Handle_JumpCanceled;
 
         m_ActionMap.Default.Interact.performed += Handle_InteractPerformed;
+
+        m_ActionMap.Default.Crouch.performed += Handle_CrouchPerformed;
     }
 
     private void OnDisable()
@@ -41,6 +40,8 @@ public class CharacterHandling : MonoBehaviour
         m_ActionMap.Default.Jump.canceled -= Handle_JumpCanceled;
 
         m_ActionMap.Default.Interact.performed += Handle_InteractPerformed;
+
+        m_ActionMap.Default.Crouch.performed -= Handle_CrouchPerformed;
     }
     #endregion
 
@@ -65,12 +66,12 @@ public class CharacterHandling : MonoBehaviour
 
     private void Handle_InteractPerformed(InputAction.CallbackContext context)
     {
-        Collider2D col = Physics2D.OverlapCircle(transform.position, 1, m_InteractLayer);
+        m_CharacterMovement.InteractPerformed();
+    }
 
-        if (col != null && col.transform.root.TryGetComponent<IInteractable>(out var interactable))
-        {
-            interactable.Interact(gameObject);
-        }
+    private void Handle_CrouchPerformed(InputAction.CallbackContext context)
+    {
+        m_CharacterMovement.CrouchPerformed();
     }
     #endregion
 }

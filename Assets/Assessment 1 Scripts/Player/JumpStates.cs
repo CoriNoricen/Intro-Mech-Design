@@ -109,11 +109,10 @@ public class JumpStates : MonoBehaviour
 
     private IEnumerator C_JumpUpdate()
     {
-        Debug.Log(1);
         while (m_IsJumpActive)
         {
             yield return new WaitForFixedUpdate();
-            m_IsGrounded = Physics2D.OverlapBox(m_RaycastPosition.position, new Vector2(1, 0.25f), 0f, m_GroundLayer);
+            m_IsGrounded = Physics2D.OverlapBox(m_RaycastPosition.position, new Vector2(0.95f, 0.25f), 0f, m_GroundLayer);
         }
     }
 
