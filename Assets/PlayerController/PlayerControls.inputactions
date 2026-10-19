@@ -17,6 +17,16 @@
                     "priority": 0
                 },
                 {
+                    "name": "SprintHoriz",
+                    "type": "Button",
+                    "id": "c5088063-44f8-4031-830e-067fc21e07f3",
+                    "expectedControlType": "",
+                    "processors": "",
+                    "interactions": "",
+                    "initialStateCheck": true,
+                    "priority": 0
+                },
+                {
                     "name": "Jump",
                     "type": "Button",
                     "id": "f991cb4c-ebfc-4508-8d66-10da34f482c5",
@@ -155,6 +165,28 @@
                     "processors": "",
                     "groups": "",
                     "action": "Crouch",
+                    "isComposite": false,
+                    "isPartOfComposite": false
+                },
+                {
+                    "name": "",
+                    "id": "4f6d2dd4-dc5b-4d1a-9cad-a3502fc5e099",
+                    "path": "<Keyboard>/leftShift",
+                    "interactions": "",
+                    "processors": "",
+                    "groups": "",
+                    "action": "SprintHoriz",
+                    "isComposite": false,
+                    "isPartOfComposite": false
+                },
+                {
+                    "name": "",
+                    "id": "5d5d84a4-8e02-4a4b-b220-4ebe4b99c41b",
+                    "path": "<Gamepad>/leftStickPress",
+                    "interactions": "",
+                    "processors": "",
+                    "groups": "",
+                    "action": "SprintHoriz",
                     "isComposite": false,
                     "isPartOfComposite": false
                 }

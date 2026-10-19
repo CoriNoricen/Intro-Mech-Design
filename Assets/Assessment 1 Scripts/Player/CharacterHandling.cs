@@ -27,6 +27,10 @@ public class CharacterHandling : MonoBehaviour
         m_ActionMap.Default.Interact.performed += Handle_InteractPerformed;
 
         m_ActionMap.Default.Crouch.performed += Handle_CrouchPerformed;
+        m_ActionMap.Default.Crouch.canceled += Handle_CrouchCanceled;
+
+        m_ActionMap.Default.SprintHoriz.performed += Handle_SprintPerformed;
+        m_ActionMap.Default.SprintHoriz.canceled += Handle_SprintCancelled;
     }
 
     private void OnDisable()
@@ -42,6 +46,10 @@ public class CharacterHandling : MonoBehaviour
         m_ActionMap.Default.Interact.performed += Handle_InteractPerformed;
 
         m_ActionMap.Default.Crouch.performed -= Handle_CrouchPerformed;
+        m_ActionMap.Default.Crouch.canceled -= Handle_CrouchCanceled;
+
+        m_ActionMap.Default.SprintHoriz.performed -= Handle_SprintPerformed;
+        m_ActionMap.Default.SprintHoriz.canceled -= Handle_SprintCancelled;
     }
     #endregion
 
@@ -53,6 +61,15 @@ public class CharacterHandling : MonoBehaviour
     private void Handle_MoveCancelled(InputAction.CallbackContext context)
     {
         m_CharacterMovement.SetMovement(0);
+    }
+
+    private void Handle_SprintPerformed(InputAction.CallbackContext context)
+    {
+        m_CharacterMovement.SetSprint(true);
+    }
+    private void Handle_SprintCancelled(InputAction.CallbackContext context)
+    {
+        m_CharacterMovement.SetSprint(false);
     }
 
     private void Handle_JumpPerformed(InputAction.CallbackContext context)
@@ -72,6 +89,10 @@ public class CharacterHandling : MonoBehaviour
     private void Handle_CrouchPerformed(InputAction.CallbackContext context)
     {
         m_CharacterMovement.CrouchPerformed();
+    }
+    private void Handle_CrouchCanceled(InputAction.CallbackContext context)
+    {
+        m_CharacterMovement.CrouchCanceled();
     }
     #endregion
 }

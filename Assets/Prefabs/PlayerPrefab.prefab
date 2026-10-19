@@ -115,8 +115,9 @@ MonoBehaviour:
   m_PhaseableLayer:
     serializedVersion: 2
     m_Bits: 8
-  m_MoveSpeed: 5
-  m_JumpStrength: 10
+  m_MoveSpeed: 6
+  m_SprintMod: 1.3
+  m_JumpStrength: 8
 --- !u!114 &4378538273388273661
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -145,6 +146,7 @@ MonoBehaviour:
   m_GroundLayer:
     serializedVersion: 2
     m_Bits: 8
+  m_StartPeakGrav: 0.6
 --- !u!114 &4371539091846328012
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -160,9 +162,9 @@ MonoBehaviour:
   m_AtPeak: 0
   m_CoyoteTimeThreshold: 0.4
   m_JumpBufferThreshold: 0.4
-  m_GravityIncrease: 2
-  m_FallSpeed: 9
-  m_SpeedApexModifier: 2
+  m_GravityIncrease: 2.36
+  m_FallSpeed: 9.8
+  m_SpeedApexModifier: 1.4
 --- !u!114 &2934597318667391949
 MonoBehaviour:
   m_ObjectHideFlags: 0

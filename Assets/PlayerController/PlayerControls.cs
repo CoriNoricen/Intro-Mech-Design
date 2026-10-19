@@ -103,6 +103,16 @@ public partial class @PlayerControls: IInputActionCollection2, IDisposable
                     ""priority"": 0
                 },
                 {
+                    ""name"": ""SprintHoriz"",
+                    ""type"": ""Button"",
+                    ""id"": ""c5088063-44f8-4031-830e-067fc21e07f3"",
+                    ""expectedControlType"": """",
+                    ""processors"": """",
+                    ""interactions"": """",
+                    ""initialStateCheck"": true,
+                    ""priority"": 0
+                },
+                {
                     ""name"": ""Jump"",
                     ""type"": ""Button"",
                     ""id"": ""f991cb4c-ebfc-4508-8d66-10da34f482c5"",
@@ -243,6 +253,28 @@ public partial class @PlayerControls: IInputActionCollection2, IDisposable
                     ""action"": ""Crouch"",
                     ""isComposite"": false,
                     ""isPartOfComposite"": false
+                },
+                {
+                    ""name"": """",
+                    ""id"": ""4f6d2dd4-dc5b-4d1a-9cad-a3502fc5e099"",
+                    ""path"": ""<Keyboard>/leftShift"",
+                    ""interactions"": """",
+                    ""processors"": """",
+                    ""groups"": """",
+                    ""action"": ""SprintHoriz"",
+                    ""isComposite"": false,
+                    ""isPartOfComposite"": false
+                },
+                {
+                    ""name"": """",
+                    ""id"": ""5d5d84a4-8e02-4a4b-b220-4ebe4b99c41b"",
+                    ""path"": ""<Gamepad>/leftStickPress"",
+                    ""interactions"": """",
+                    ""processors"": """",
+                    ""groups"": """",
+                    ""action"": ""SprintHoriz"",
+                    ""isComposite"": false,
+                    ""isPartOfComposite"": false
                 }
             ]
         }
@@ -252,6 +284,7 @@ public partial class @PlayerControls: IInputActionCollection2, IDisposable
         // Default
         m_Default = asset.FindActionMap("Default", throwIfNotFound: true);
         m_Default_MoveHoriz = m_Default.FindAction("MoveHoriz", throwIfNotFound: true);
+        m_Default_SprintHoriz = m_Default.FindAction("SprintHoriz", throwIfNotFound: true);
         m_Default_Jump = m_Default.FindAction("Jump", throwIfNotFound: true);
         m_Default_Interact = m_Default.FindAction("Interact", throwIfNotFound: true);
         m_Default_Crouch = m_Default.FindAction("Crouch", throwIfNotFound: true);
@@ -336,6 +369,7 @@ public partial class @PlayerControls: IInputActionCollection2, IDisposable
     private readonly InputActionMap m_Default;
     private List<IDefaultActions> m_DefaultActionsCallbackInterfaces = new List<IDefaultActions>();
     private readonly InputAction m_Default_MoveHoriz;
+    private readonly InputAction m_Default_SprintHoriz;
     private readonly InputAction m_Default_Jump;
     private readonly InputAction m_Default_Interact;
     private readonly InputAction m_Default_Crouch;
@@ -354,6 +388,10 @@ public partial class @PlayerControls: IInputActionCollection2, IDisposable
         /// Provides access to the underlying input action "Default/MoveHoriz".
         /// </summary>
         public InputAction @MoveHoriz => m_Wrapper.m_Default_MoveHoriz;
+        /// <summary>
+        /// Provides access to the underlying input action "Default/SprintHoriz".
+        /// </summary>
+        public InputAction @SprintHoriz => m_Wrapper.m_Default_SprintHoriz;
         /// <summary>
         /// Provides access to the underlying input action "Default/Jump".
         /// </summary>
@@ -395,6 +433,9 @@ public partial class @PlayerControls: IInputActionCollection2, IDisposable
             @MoveHoriz.started += instance.OnMoveHoriz;
             @MoveHoriz.performed += instance.OnMoveHoriz;
             @MoveHoriz.canceled += instance.OnMoveHoriz;
+            @SprintHoriz.started += instance.OnSprintHoriz;
+            @SprintHoriz.performed += instance.OnSprintHoriz;
+            @SprintHoriz.canceled += instance.OnSprintHoriz;
             @Jump.started += instance.OnJump;
             @Jump.performed += instance.OnJump;
             @Jump.canceled += instance.OnJump;
@@ -418,6 +459,9 @@ public partial class @PlayerControls: IInputActionCollection2, IDisposable
             @MoveHoriz.started -= instance.OnMoveHoriz;
             @MoveHoriz.performed -= instance.OnMoveHoriz;
             @MoveHoriz.canceled -= instance.OnMoveHoriz;
+            @SprintHoriz.started -= instance.OnSprintHoriz;
+            @SprintHoriz.performed -= instance.OnSprintHoriz;
+            @SprintHoriz.canceled -= instance.OnSprintHoriz;
             @Jump.started -= instance.OnJump;
             @Jump.performed -= instance.OnJump;
             @Jump.canceled -= instance.OnJump;
@@ -474,6 +518,13 @@ public partial class @PlayerControls: IInputActionCollection2, IDisposable
         /// <seealso cref="UnityEngine.InputSystem.InputAction.performed" />
         /// <seealso cref="UnityEngine.InputSystem.InputAction.canceled" />
         void OnMoveHoriz(InputAction.CallbackContext context);
+        /// <summary>
+        /// Method invoked when associated input action "SprintHoriz" is either <see cref="UnityEngine.InputSystem.InputAction.started" />, <see cref="UnityEngine.InputSystem.InputAction.performed" /> or <see cref="UnityEngine.InputSystem.InputAction.canceled" />.
+        /// </summary>
+        /// <seealso cref="UnityEngine.InputSystem.InputAction.started" />
+        /// <seealso cref="UnityEngine.InputSystem.InputAction.performed" />
+        /// <seealso cref="UnityEngine.InputSystem.InputAction.canceled" />
+        void OnSprintHoriz(InputAction.CallbackContext context);
         /// <summary>
         /// Method invoked when associated input action "Jump" is either <see cref="UnityEngine.InputSystem.InputAction.started" />, <see cref="UnityEngine.InputSystem.InputAction.performed" /> or <see cref="UnityEngine.InputSystem.InputAction.canceled" />.
         /// </summary>

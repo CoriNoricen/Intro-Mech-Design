@@ -30,6 +30,7 @@ public class CharacterController : MonoBehaviour
 
     private void Handle_OnPlayerDead(MonoBehaviour causer)
     {
-        Debug.Log(causer);
+        gameObject.transform.position = Vector3.zero;
+        gameObject.GetComponent<Rigidbody2D>().linearVelocity = Vector3.zero;
     }
 }

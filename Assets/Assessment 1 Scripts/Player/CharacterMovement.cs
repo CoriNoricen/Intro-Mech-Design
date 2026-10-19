@@ -9,7 +9,8 @@ public class CharacterMovement : MonoBehaviour
     private MovementMech m_MovementMech;
 
 	private Rigidbody2D m_RB;
-    //physics materials
+
+    [Header("Physics Materials and Layers")]
     [SerializeField] private PhysicsMaterial2D[] m_PhysicsMaterial = { null, null };
     //ground layers
     [SerializeField] private LayerMask m_InteractLayer, m_PhaseableLayer;
@@ -18,9 +19,10 @@ public class CharacterMovement : MonoBehaviour
     private Coroutine m_CMove;
     private bool m_IsMoveActive;
 
-    //movement variables
-	[SerializeField] private float m_MoveSpeed = 5, m_JumpStrength = 10;
-	private float m_InMove;
+    [Header("Movement Variables")]
+	[SerializeField] private float m_MoveSpeed = 5, m_SprintMod = 1.5f, m_CrouchMod = 0.75f, m_JumpStrength = 10;
+	private float m_InMove, m_SprintSpeed = 1;
+    private bool m_IsCrouched = false;
 
     //variable jump height
     private float m_MoveJumpModifier = 1.0f;
@@ -41,7 +43,6 @@ public class CharacterMovement : MonoBehaviour
 
         if (m_InMove == 0)
         {
-            m_MoveJumpModifier = 1.0f;
             m_IsMoveActive = false;
 
             m_RB.sharedMaterial = m_PhysicsMaterial[1];
@@ -50,7 +51,6 @@ public class CharacterMovement : MonoBehaviour
         {
             if (m_IsMoveActive) { return; }
 
-            m_MoveJumpModifier = 1.2f;
             m_IsMoveActive = true;
 
             m_RB.sharedMaterial = m_PhysicsMaterial[0];
@@ -59,16 +59,24 @@ public class CharacterMovement : MonoBehaviour
         }
     }
 
+    public void SetSprint(bool isSprinting)
+    {
+        if (m_IsCrouched) { return; }
+
+        m_SprintSpeed = isSprinting ? m_SprintMod : 1;
+        m_MoveJumpModifier = isSprinting ? 1.2f : 1.0f;
+    }
+
     private IEnumerator C_MoveUpdate()
     {
         while (m_IsMoveActive)
         {
             yield return new WaitForFixedUpdate();
-            m_RB.AddForceX(m_MoveSpeed * m_InMove * m_MovementMech.m_SpeedApexModifier);
+            m_RB.AddForceX(m_MoveSpeed * m_SprintSpeed * m_InMove * m_MovementMech.m_SpeedApexModifier);
 
-            if (Mathf.Abs(m_RB.linearVelocityX) >= m_MoveSpeed)
+            if (Mathf.Abs(m_RB.linearVelocityX) >= m_MoveSpeed * m_SprintSpeed)
             {
-                m_RB.linearVelocityX = m_RB.linearVelocityX > 0 ? m_MoveSpeed : -m_MoveSpeed;
+                m_RB.linearVelocityX = m_RB.linearVelocityX > 0 ? m_MoveSpeed * m_SprintSpeed : -m_MoveSpeed * m_SprintSpeed;
             }
         }
     }
@@ -120,6 +128,10 @@ public class CharacterMovement : MonoBehaviour
 
     public void CrouchPerformed()
     {
+        m_IsCrouched = true;
+        m_SprintSpeed = 0.8f;
+        m_MoveJumpModifier = m_CrouchMod;
+
         Collider2D col = Physics2D.OverlapCircle(new Vector2(transform.position.x, transform.position.y - 0.3f), 0.25f, m_PhaseableLayer);
 
         if (m_JS.m_JumpState == JumpStates.PlayerJumpState.Landed && 
@@ -127,6 +139,12 @@ public class CharacterMovement : MonoBehaviour
         {
             phaseable.RemoveCollision(gameObject);
         }
+    }
+    public void CrouchCanceled()
+    {
+        m_IsCrouched = false;
+        m_SprintSpeed = 1;
+        m_MoveJumpModifier = 1.0f;
     }
     #endregion
 }

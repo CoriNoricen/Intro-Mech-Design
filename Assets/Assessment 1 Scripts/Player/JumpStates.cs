@@ -16,6 +16,8 @@ public class JumpStates : MonoBehaviour
     private Coroutine m_CMove;
     private bool m_IsJumpActive;
 
+    [SerializeField] private float m_StartPeakGrav = 1.0f;
+
     #region Grounded variables
     private bool _isGrounded;
     private bool m_IsGrounded
@@ -120,7 +122,7 @@ public class JumpStates : MonoBehaviour
     {
         while (m_JumpState == PlayerJumpState.Rising)
         {
-            if (m_RB.linearVelocityY < 1.0f)
+            if (m_RB.linearVelocityY < m_StartPeakGrav)
                 m_JumpState = PlayerJumpState.Peak;
             yield return null;
         }
