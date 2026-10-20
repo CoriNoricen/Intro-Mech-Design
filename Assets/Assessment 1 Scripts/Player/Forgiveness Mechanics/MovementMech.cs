@@ -27,9 +27,12 @@ public class MovementMech : MonoBehaviour
     private Coroutine m_CFall;
     private bool m_IsFalling;
 
-    [Header("Speed Apex Medifier Variables")]
+    [Header("Speed Apex Modifier Variables")]
     public float m_SpeedApexModifier = 3;
     private float m_BaseSpeedApexModifier;
+
+    [Header("Sticky Feet On Land Variables")]
+    public float m_StickyFeetModifier = 1;
 
     #endregion
 
@@ -127,6 +130,10 @@ public class MovementMech : MonoBehaviour
         //stops clamping fall speed
         m_IsFalling = false;
 
+        //reset Clamp Falling Speed
+        if (m_RB.gravityScale > 1)
+            m_RB.gravityScale = m_GravityScale;
+
         //allows for varying jump heights again
         m_AtPeak = false;
         m_HasPeaked = false;
@@ -134,6 +141,9 @@ public class MovementMech : MonoBehaviour
         //Speed Apex Reset
         if (m_SpeedApexModifier > m_BaseSpeedApexModifier)
             m_SpeedApexModifier /= 2;
+
+        //Sticky Feet on Land
+        m_CM.StickyFeetOnLand(m_StickyFeetModifier);
 
         //buffer jump check
         float bufferTime = Time.time;
@@ -149,10 +159,6 @@ public class MovementMech : MonoBehaviour
 
         //reset jump buffer
         m_JumpBufferEnded = false;
-
-        //reset Clamp Falling Speed
-        if (m_RB.gravityScale > 1)
-            m_RB.gravityScale = m_GravityScale;
     }
     #endregion
 }

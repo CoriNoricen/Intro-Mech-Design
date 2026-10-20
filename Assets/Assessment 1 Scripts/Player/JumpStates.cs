@@ -9,7 +9,7 @@ public class JumpStates : MonoBehaviour
     private MovementMech m_MovementMech;
 
     //for raycasting
-    [SerializeField] private Transform m_RaycastPosition;
+    private Transform m_RaycastPosition;
     [SerializeField] private LayerMask m_GroundLayer;
 
     //killable coroutine variables
@@ -92,6 +92,8 @@ public class JumpStates : MonoBehaviour
         m_RB = GetComponent<Rigidbody2D>();
         m_MovementMech = GetComponent<MovementMech>();
 
+        m_RaycastPosition = GameObject.FindGameObjectWithTag("GroundController").GetComponent<Transform>();
+
         if (!m_IsJumpActive)
         {
             m_IsJumpActive = true;
@@ -114,7 +116,7 @@ public class JumpStates : MonoBehaviour
         while (m_IsJumpActive)
         {
             yield return new WaitForFixedUpdate();
-            m_IsGrounded = Physics2D.OverlapBox(m_RaycastPosition.position, new Vector2(0.95f, 0.25f), 0f, m_GroundLayer);
+            m_IsGrounded = Physics2D.OverlapBox(m_RaycastPosition.position, new Vector2(0.85f, 0.25f), 0f, m_GroundLayer);
         }
     }
 
@@ -175,7 +177,7 @@ public class JumpStates : MonoBehaviour
             Gizmos.color = Color.yellow;
         }
 
-        Gizmos.DrawCube(m_RaycastPosition.position, new Vector2(1, 0.25f));
+        Gizmos.DrawCube(m_RaycastPosition.position, new Vector2(0.9f, 0.25f));
     }
 
 }

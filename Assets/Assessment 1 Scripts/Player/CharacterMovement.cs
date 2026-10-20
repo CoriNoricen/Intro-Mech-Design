@@ -16,12 +16,14 @@ public class CharacterMovement : MonoBehaviour
     [SerializeField] private LayerMask m_InteractLayer, m_PhaseableLayer;
 
     //killable coroutine variables
-    private Coroutine m_CMove;
-    private bool m_IsMoveActive;
+    private Coroutine m_CMove, m_CCrouch;
+    private bool m_IsMoveActive, m_IsCrouchActive;
+    private bool m_FrictionMaterial = false;
 
     [Header("Movement Variables")]
 	[SerializeField] private float m_MoveSpeed = 5, m_SprintMod = 1.5f, m_CrouchMod = 0.75f, m_JumpStrength = 10;
 	private float m_InMove, m_SprintSpeed = 1;
+    private Transform m_CrouchRaycastPosition;
     private bool m_IsCrouched = false;
 
     //variable jump height
@@ -34,6 +36,8 @@ public class CharacterMovement : MonoBehaviour
         m_MovementMech = GetComponent<MovementMech>();
 
         m_RB = GetComponent<Rigidbody2D>();
+
+        m_CrouchRaycastPosition = GameObject.FindGameObjectWithTag("GroundController").GetComponent<Transform>();
     }
 
     #region InputFunctions
@@ -45,7 +49,11 @@ public class CharacterMovement : MonoBehaviour
         {
             m_IsMoveActive = false;
 
-            m_RB.sharedMaterial = m_PhysicsMaterial[1];
+            if (!m_FrictionMaterial)
+            {
+                m_RB.sharedMaterial = m_PhysicsMaterial[1];
+                m_FrictionMaterial = true;
+            }
         }
         else
         {
@@ -53,7 +61,11 @@ public class CharacterMovement : MonoBehaviour
 
             m_IsMoveActive = true;
 
-            m_RB.sharedMaterial = m_PhysicsMaterial[0];
+            if (m_FrictionMaterial)
+            {
+                m_RB.sharedMaterial = m_PhysicsMaterial[0];
+                m_FrictionMaterial = false;
+            }
 
             m_CMove = StartCoroutine(C_MoveUpdate());
         }
@@ -69,6 +81,12 @@ public class CharacterMovement : MonoBehaviour
 
     private IEnumerator C_MoveUpdate()
     {
+        if (!m_FrictionMaterial && ((m_InMove > 0 && m_RB.linearVelocityX < 0) || (m_InMove < 0 && m_RB.linearVelocityX > 0)))
+        {
+            m_RB.sharedMaterial = m_PhysicsMaterial[1];
+            m_FrictionMaterial = true;
+        }
+
         while (m_IsMoveActive)
         {
             yield return new WaitForFixedUpdate();
@@ -78,6 +96,20 @@ public class CharacterMovement : MonoBehaviour
             {
                 m_RB.linearVelocityX = m_RB.linearVelocityX > 0 ? m_MoveSpeed * m_SprintSpeed : -m_MoveSpeed * m_SprintSpeed;
             }
+
+            if (m_FrictionMaterial && ((m_InMove > 0 && m_RB.linearVelocityX >= 0) || (m_InMove < 0 && m_RB.linearVelocityX <= 0)))
+            {
+                m_RB.sharedMaterial = m_PhysicsMaterial[0];
+                m_FrictionMaterial = false;
+            }
+        }
+    }
+
+    public void StickyFeetOnLand(float mod)
+    { 
+        if ((m_InMove > 0 && m_RB.linearVelocityX < 0) || (m_InMove < 0 && m_RB.linearVelocityX > 0))
+        {
+            m_RB.linearVelocityX *= -mod;
         }
     }
 
@@ -132,6 +164,8 @@ public class CharacterMovement : MonoBehaviour
         m_SprintSpeed = 0.8f;
         m_MoveJumpModifier = m_CrouchMod;
 
+        StartCoroutine(C_CrouchUpdate());
+
         Collider2D col = Physics2D.OverlapCircle(new Vector2(transform.position.x, transform.position.y - 0.3f), 0.25f, m_PhaseableLayer);
 
         if (m_JS.m_JumpState == JumpStates.PlayerJumpState.Landed && 
@@ -145,6 +179,17 @@ public class CharacterMovement : MonoBehaviour
         m_IsCrouched = false;
         m_SprintSpeed = 1;
         m_MoveJumpModifier = 1.0f;
+    }
+
+    private IEnumerator C_CrouchUpdate()
+    {
+        bool canMove = true;
+        while (m_IsCrouched)
+        {
+            canMove = Physics2D.OverlapBox(
+                new Vector2(m_CrouchRaycastPosition.position.x * m_InMove, m_CrouchRaycastPosition.position.y), new Vector2(0.85f, 0.25f), 0f, m_GroundLayer);
+            //add crouch movement
+        }
     }
     #endregion
 }
