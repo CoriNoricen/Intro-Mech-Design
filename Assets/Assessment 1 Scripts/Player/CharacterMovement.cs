@@ -183,12 +183,24 @@ public class CharacterMovement : MonoBehaviour
 
     private IEnumerator C_CrouchUpdate()
     {
+        float clampedValueMin, clampedValueMax;
+
         bool canMove = true;
-        while (m_IsCrouched)
+        while (m_IsCrouched && m_JS.m_JumpState == JumpStates.PlayerJumpState.Landed)
         {
+            yield return new WaitForFixedUpdate();
+
+            //check for overlap
             canMove = Physics2D.OverlapBox(
-                new Vector2(m_CrouchRaycastPosition.position.x * m_InMove, m_CrouchRaycastPosition.position.y), new Vector2(0.85f, 0.25f), 0f, m_GroundLayer);
-            //add crouch movement
+                new Vector2(m_CrouchRaycastPosition.position.x * m_InMove, m_CrouchRaycastPosition.position.y), new Vector2(0.85f, 0.25f), 0f, m_JS.m_GroundLayer);
+            Debug.Log(m_CrouchRaycastPosition.position.x * m_InMove);
+            if (!canMove)
+            {
+                clampedValueMin = m_InMove > 0 ? 0 : -m_MoveSpeed * m_SprintSpeed;
+                clampedValueMax = m_InMove > 0 ? m_MoveSpeed * m_SprintSpeed : 0;
+
+                m_RB.linearVelocityX = Mathf.Clamp(m_RB.linearVelocityX, clampedValueMin, clampedValueMax);
+            }
         }
     }
     #endregion

@@ -10,7 +10,7 @@ public class JumpStates : MonoBehaviour
 
     //for raycasting
     private Transform m_RaycastPosition;
-    [SerializeField] private LayerMask m_GroundLayer;
+    public LayerMask m_GroundLayer;
 
     //killable coroutine variables
     private Coroutine m_CMove;
