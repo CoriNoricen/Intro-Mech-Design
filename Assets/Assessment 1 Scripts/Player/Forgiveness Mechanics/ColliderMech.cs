@@ -1,3 +1,4 @@
+using System.Collections;
 using System.Linq;
 using UnityEngine;
 
@@ -21,11 +22,20 @@ public class ColliderMech : MonoBehaviour
     private void Start()
     {
         m_BCOriginalSize = m_BC.size;
-        m_BCReducedSize = new Vector2(m_BC.size.x, m_BC.size.y  * 0.6f);
+        m_BCReducedSize = new Vector2(m_BC.size.x * 0.3f, m_BC.size.y);
     }
 
     private void OnTriggerEnter2D(Collider2D collision)
     {
+        StartCoroutine(Wait());
+    }
+
+    private IEnumerator Wait()
+    {
+        yield return new WaitForFixedUpdate();
+        yield return new WaitForFixedUpdate();
+        yield return new WaitForFixedUpdate();
+
         m_BC.size = m_BCOriginalSize;
     }
 

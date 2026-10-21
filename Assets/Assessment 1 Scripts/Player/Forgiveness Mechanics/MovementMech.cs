@@ -79,10 +79,8 @@ public class MovementMech : MonoBehaviour
             if (m_RB.linearVelocityY <= -m_FallSpeed)
             {
                 m_RB.linearVelocityY = -m_FallSpeed;
-                Debug.Log("Clamped");
             }
         }
-        Debug.Log("Stopped");
     }
 
     #region Jump States
@@ -114,7 +112,7 @@ public class MovementMech : MonoBehaviour
         }
         else
         {
-            Debug.Log($"called {Time.time}");
+            //Debug.Log($"called {Time.time}");
             m_CoyoteTimeBeginning = Time.time;
         }
 

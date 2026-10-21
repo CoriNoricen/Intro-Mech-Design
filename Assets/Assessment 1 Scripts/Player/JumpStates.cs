@@ -84,6 +84,7 @@ public class JumpStates : MonoBehaviour
                     JumpFalling();
                     break;
             }
+            Debug.Log(_jumpState);
         }
     }
     #endregion

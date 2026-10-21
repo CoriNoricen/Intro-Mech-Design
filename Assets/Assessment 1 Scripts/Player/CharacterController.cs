@@ -25,7 +25,7 @@ public class CharacterController : MonoBehaviour
 
     private void Handle_OnHealthDamage(float currentHealth, float maxHealth, float inboundDamage)
     {
-        Debug.Log("");
+
     }
 
     private void Handle_OnPlayerDead(MonoBehaviour causer)
