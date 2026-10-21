@@ -59,7 +59,7 @@ Rigidbody2D:
   m_Mass: 1
   m_LinearDamping: 0
   m_AngularDamping: 0.05
-  m_GravityScale: 1
+  m_GravityScale: 1.5
   m_Material: {fileID: 6200000, guid: bd2699a91ce819f438c983ef288805bf, type: 2}
   m_IncludeLayers:
     serializedVersion: 2
@@ -144,11 +144,10 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: d54119730fe8aa54d99acd159b687369, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::JumpStates
-  m_RaycastPosition: {fileID: 5816422030429470223}
   m_GroundLayer:
     serializedVersion: 2
     m_Bits: 8
-  m_StartPeakGrav: 0.6
+  m_StartPeakGrav: 0.15
 --- !u!114 &4371539091846328012
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -163,8 +162,8 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::MovementMech
   m_AtPeak: 0
   m_CoyoteTimeThreshold: 0.4
-  m_JumpBufferThreshold: 0.4
-  m_GravityIncrease: 2.36
+  m_JumpBufferThreshold: 0.2
+  m_GravityIncrease: 1.5
   m_FallSpeed: 9.8
   m_SpeedApexModifier: 1.4
   m_StickyFeetModifier: 0.5
@@ -281,6 +280,8 @@ GameObject:
   m_Component:
   - component: {fileID: 6338369817138996045}
   - component: {fileID: 8932591283578582491}
+  - component: {fileID: 4738067146748412673}
+  - component: {fileID: 6186813901261302380}
   m_Layer: 0
   m_Name: Sprite
   m_TagString: Untagged
@@ -362,6 +363,64 @@ SpriteRenderer:
   m_SpriteTileMode: 0
   m_WasSpriteAssigned: 1
   m_SpriteSortPoint: 0
+--- !u!61 &4738067146748412673
+BoxCollider2D:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 6013075500262283774}
+  m_Enabled: 1
+  serializedVersion: 3
+  m_Density: 1
+  m_Material: {fileID: 0}
+  m_IncludeLayers:
+    serializedVersion: 2
+    m_Bits: 8
+  m_ExcludeLayers:
+    serializedVersion: 2
+    m_Bits: 4294967295
+  m_LayerOverridePriority: 0
+  m_ForceSendLayers:
+    serializedVersion: 2
+    m_Bits: 4294967295
+  m_ForceReceiveLayers:
+    serializedVersion: 2
+    m_Bits: 4294967295
+  m_ContactCaptureLayers:
+    serializedVersion: 2
+    m_Bits: 4294967295
+  m_CallbackLayers:
+    serializedVersion: 2
+    m_Bits: 4294967295
+  m_IsTrigger: 1
+  m_UsedByEffector: 0
+  m_CompositeOperation: 0
+  m_CompositeOrder: 0
+  m_Offset: {x: 0, y: 0}
+  m_SpriteTilingProperty:
+    border: {x: 0, y: 0, z: 0, w: 0}
+    pivot: {x: 0.5, y: 0.5}
+    oldSize: {x: 1, y: 1}
+    newSize: {x: 1, y: 2}
+    adaptiveTilingThreshold: 0.5
+    drawMode: 0
+    adaptiveTiling: 0
+  m_AutoTiling: 0
+  m_Size: {x: 1, y: 1}
+  m_EdgeRadius: 0
+--- !u!114 &6186813901261302380
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 6013075500262283774}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 01665bccebb064e42abcded1a6015c8f, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::ColliderMech
 --- !u!1 &8659669225829484421
 GameObject:
   m_ObjectHideFlags: 0

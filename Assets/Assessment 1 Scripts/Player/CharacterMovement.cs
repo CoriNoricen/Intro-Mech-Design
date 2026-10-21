@@ -24,7 +24,7 @@ public class CharacterMovement : MonoBehaviour
 	[SerializeField] private float m_MoveSpeed = 5, m_SprintMod = 1.5f, m_CrouchMod = 0.75f, m_JumpStrength = 10;
 	private float m_InMove, m_SprintSpeed = 1;
     private Transform m_CrouchRaycastPosition;
-    private bool m_IsCrouched = false;
+    private bool m_IsCrouched = false, m_AtEdge = false;
 
     //variable jump height
     private float m_MoveJumpModifier = 1.0f;
@@ -90,7 +90,10 @@ public class CharacterMovement : MonoBehaviour
         while (m_IsMoveActive)
         {
             yield return new WaitForFixedUpdate();
-            m_RB.AddForceX(m_MoveSpeed * m_SprintSpeed * m_InMove * m_MovementMech.m_SpeedApexModifier);
+            if (!m_AtEdge)
+                m_RB.AddForceX(m_MoveSpeed * m_SprintSpeed * m_InMove * m_MovementMech.m_SpeedApexModifier);
+            else
+                m_RB.linearVelocityX = 0;
 
             if (Mathf.Abs(m_RB.linearVelocityX) >= m_MoveSpeed * m_SprintSpeed)
             {
@@ -177,30 +180,24 @@ public class CharacterMovement : MonoBehaviour
     public void CrouchCanceled()
     {
         m_IsCrouched = false;
+        m_AtEdge = false;
+
         m_SprintSpeed = 1;
         m_MoveJumpModifier = 1.0f;
     }
 
     private IEnumerator C_CrouchUpdate()
     {
-        float clampedValueMin, clampedValueMax;
-
-        bool canMove = true;
-        while (m_IsCrouched && m_JS.m_JumpState == JumpStates.PlayerJumpState.Landed)
+        while (m_IsCrouched)
         {
             yield return new WaitForFixedUpdate();
 
             //check for overlap
-            canMove = Physics2D.OverlapBox(
-                new Vector2(m_CrouchRaycastPosition.position.x * m_InMove, m_CrouchRaycastPosition.position.y), new Vector2(0.85f, 0.25f), 0f, m_JS.m_GroundLayer);
-            Debug.Log(m_CrouchRaycastPosition.position.x * m_InMove);
-            if (!canMove)
-            {
-                clampedValueMin = m_InMove > 0 ? 0 : -m_MoveSpeed * m_SprintSpeed;
-                clampedValueMax = m_InMove > 0 ? m_MoveSpeed * m_SprintSpeed : 0;
-
-                m_RB.linearVelocityX = Mathf.Clamp(m_RB.linearVelocityX, clampedValueMin, clampedValueMax);
-            }
+            if (m_JS.m_JumpState == JumpStates.PlayerJumpState.Landed)
+                m_AtEdge = !Physics2D.OverlapBox(
+                    new Vector2(m_CrouchRaycastPosition.position.x + (m_InMove * 0.8f), m_CrouchRaycastPosition.position.y), new Vector2(0.91f, 0.1f), 0f, m_JS.m_GroundLayer);
+            else
+                m_AtEdge = false;
         }
     }
     #endregion

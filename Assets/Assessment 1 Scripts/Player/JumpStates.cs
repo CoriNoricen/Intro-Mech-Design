@@ -7,6 +7,7 @@ public class JumpStates : MonoBehaviour
 {
     private Rigidbody2D m_RB;
     private MovementMech m_MovementMech;
+    private ColliderMech m_ColliderMech;
 
     //for raycasting
     private Transform m_RaycastPosition;
@@ -91,6 +92,7 @@ public class JumpStates : MonoBehaviour
     {
         m_RB = GetComponent<Rigidbody2D>();
         m_MovementMech = GetComponent<MovementMech>();
+        m_ColliderMech = GetComponentInChildren<ColliderMech>();
 
         m_RaycastPosition = GameObject.FindGameObjectWithTag("GroundController").GetComponent<Transform>();
 
@@ -105,6 +107,8 @@ public class JumpStates : MonoBehaviour
     private void JumpRising()
     {
         m_MovementMech.JumpRising();
+        m_ColliderMech.JumpRising();
+
         StartCoroutine(StartPeak());
 
         //kill coroutine
@@ -149,35 +153,21 @@ public class JumpStates : MonoBehaviour
 
     private void JumpFalling()
     {
+        m_MovementMech.JumpFalling();
+        m_ColliderMech.JumpRising();
+
         //restart ground coroutine
         if (!m_IsJumpActive)
         {
             m_IsJumpActive = true;
             m_CMove = StartCoroutine(C_JumpUpdate());
         }
-
-        m_MovementMech.JumpFalling();
     }
 
     private void JumpLanded()
     {
         m_MovementMech.JumpLanded();
+        m_ColliderMech.JumpLanded();
     }
     #endregion
-
-
-    private void OnDrawGizmos()
-    {
-        if (m_IsGrounded)
-        {
-            Gizmos.color = Color.red;
-        }
-        else
-        {
-            Gizmos.color = Color.yellow;
-        }
-
-        Gizmos.DrawCube(m_RaycastPosition.position, new Vector2(0.9f, 0.25f));
-    }
-
 }
