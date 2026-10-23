@@ -179,6 +179,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 01665bccebb064e42abcded1a6015c8f, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::ColliderMech
+  m_SizeReduction: 0.6
 --- !u!114 &1970020950536355319
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -421,6 +422,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 01665bccebb064e42abcded1a6015c8f, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::ColliderMech
+  m_SizeReduction: 0.6
 --- !u!1 &8659669225829484421
 GameObject:
   m_ObjectHideFlags: 0

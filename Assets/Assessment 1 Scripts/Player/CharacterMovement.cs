@@ -169,8 +169,6 @@ public class CharacterMovement : MonoBehaviour
         m_SprintSpeed = 0.8f;
         m_MoveJumpModifier = m_CrouchMod;
 
-        //m_SRTransform.localScale = new Vector3(m_SRTransform.localScale.x, m_SRTransform.localScale.y / 2, m_SRTransform.localScale.z);
-
         StartCoroutine(C_CrouchUpdate());
 
         Collider2D col = Physics2D.OverlapCircle(new Vector2(transform.position.x, transform.position.y - 0.3f), 0.25f, m_PhaseableLayer);
@@ -185,8 +183,6 @@ public class CharacterMovement : MonoBehaviour
     {
         m_IsCrouched = false;
         m_AtEdge = false;
-
-        //m_SRTransform.localScale = new Vector3(m_SRTransform.localScale.x, m_SRTransform.localScale.y * 2, m_SRTransform.localScale.z);
 
         m_SprintSpeed = 1;
         m_MoveJumpModifier = 1.0f;

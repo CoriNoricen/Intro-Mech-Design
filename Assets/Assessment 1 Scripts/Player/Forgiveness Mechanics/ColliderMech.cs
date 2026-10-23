@@ -4,26 +4,28 @@ using UnityEngine;
 
 public class ColliderMech : MonoBehaviour
 {
+    private Rigidbody2D m_RB;
     private BoxCollider2D m_BC;
     private JumpStates m_JS;
     private Transform m_SRTransform;
 
+    [SerializeField] private float m_SizeReduction = 0.6f;
 
     private Vector2 m_BCOriginalSize;
     private Vector2 m_BCReducedSize;
 
     private void Awake()
     {
+        m_RB = gameObject.transform.root.GetComponent<Rigidbody2D>();
         m_BC = gameObject.transform.root.GetComponentsInChildren<BoxCollider2D>().ToArray()[1];
-        m_SRTransform = GetComponentInChildren<SpriteRenderer>().gameObject.transform;
-
         m_JS = gameObject.transform.root.GetComponent<JumpStates>();
+        m_SRTransform = GetComponentInChildren<SpriteRenderer>().gameObject.transform;
     }
 
     private void Start()
     {
         m_BCOriginalSize = m_BC.size;
-        m_BCReducedSize = new Vector2(m_BC.size.x, m_BC.size.y * 0.6f);
+        m_BCReducedSize = new Vector2(m_BC.size.x, m_BC.size.y * m_SizeReduction);
     }
 
     private void OnTriggerEnter2D(Collider2D collision)
@@ -58,5 +60,10 @@ public class ColliderMech : MonoBehaviour
     public void JumpLanded()
     {
         m_BC.size = m_BCOriginalSize;
+    }
+
+    public void Crouch(bool isCrouching)
+    {
+        m_SRTransform.localScale = new Vector3(m_SRTransform.localScale.x, (isCrouching ? m_SRTransform.localScale.y / 2 : m_SRTransform.localScale.y * 2), m_SRTransform.localScale.z);
     }
 }
