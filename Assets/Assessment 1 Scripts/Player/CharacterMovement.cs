@@ -7,6 +7,7 @@ public class CharacterMovement : MonoBehaviour
     #region variables
     private JumpStates m_JS;
     private MovementMech m_MovementMech;
+    private ColliderMech m_ColliderMech;
 
 	private Rigidbody2D m_RB;
 
@@ -34,6 +35,7 @@ public class CharacterMovement : MonoBehaviour
     {
         m_JS = GetComponent<JumpStates>();
         m_MovementMech = GetComponent<MovementMech>();
+        m_ColliderMech = GetComponentInChildren<ColliderMech>();
 
         m_RB = GetComponent<Rigidbody2D>();
 
@@ -146,7 +148,7 @@ public class CharacterMovement : MonoBehaviour
         if (m_JS.m_JumpState == JumpStates.PlayerJumpState.Rising && m_MovementMech.m_AtPeak == false)
         {
             m_MovementMech.m_AtPeak = true;
-            m_JS.m_JumpState = JumpStates.PlayerJumpState.Peak;
+            //m_JS.m_JumpState = JumpStates.PlayerJumpState.Peak;
             m_RB.linearVelocityY /= 2;
         }
     }
@@ -167,6 +169,8 @@ public class CharacterMovement : MonoBehaviour
         m_SprintSpeed = 0.8f;
         m_MoveJumpModifier = m_CrouchMod;
 
+        //m_SRTransform.localScale = new Vector3(m_SRTransform.localScale.x, m_SRTransform.localScale.y / 2, m_SRTransform.localScale.z);
+
         StartCoroutine(C_CrouchUpdate());
 
         Collider2D col = Physics2D.OverlapCircle(new Vector2(transform.position.x, transform.position.y - 0.3f), 0.25f, m_PhaseableLayer);
@@ -181,6 +185,8 @@ public class CharacterMovement : MonoBehaviour
     {
         m_IsCrouched = false;
         m_AtEdge = false;
+
+        //m_SRTransform.localScale = new Vector3(m_SRTransform.localScale.x, m_SRTransform.localScale.y * 2, m_SRTransform.localScale.z);
 
         m_SprintSpeed = 1;
         m_MoveJumpModifier = 1.0f;
@@ -199,6 +205,8 @@ public class CharacterMovement : MonoBehaviour
             else
                 m_AtEdge = false;
         }
+
+        m_AtEdge = false;
     }
     #endregion
 }

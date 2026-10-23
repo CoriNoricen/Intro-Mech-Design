@@ -9,13 +9,20 @@ public class PlayerManager : MonoBehaviour
     [SerializeField] private GameObject m_CameraPrefab;
     private GameObject m_CameraRef;
 
+    private HealthComponent m_HealthComponent;
+
+    private void Awake()
+    {
+        m_HealthComponent = m_PlayerPrefab.GetComponent<HealthComponent>();
+    }
+
     // Start is called once before the first execution of Update after the MonoBehaviour is created
     void Start()
     {
-        m_PlayerRef = Instantiate(m_PlayerPrefab, HealthComponent.m_RespawnLocation, Quaternion.identity);
+        m_PlayerRef = Instantiate(m_PlayerPrefab, m_HealthComponent.GetRespawnPoint(), Quaternion.identity);
         m_PlayerRef.GetComponent<CharacterInit>().init();
 
-        Vector3 camPos = new Vector3(HealthComponent.m_RespawnLocation.x, HealthComponent.m_RespawnLocation.y, -10);
+        Vector3 camPos = new Vector3(m_HealthComponent.GetRespawnPoint().x, m_HealthComponent.GetRespawnPoint().y, -10);
         m_CameraRef = Instantiate(m_CameraPrefab, camPos, Quaternion.identity);
     }
 }

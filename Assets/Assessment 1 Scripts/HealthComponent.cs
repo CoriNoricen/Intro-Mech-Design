@@ -12,7 +12,7 @@ public class HealthComponent : MonoBehaviour
 
 
     //[SerializeField] private Vector3 m_RespawnLocation;
-    public static Vector3 m_RespawnLocation = Vector3.zero;
+    private static Vector3 m_RespawnLocation = Vector3.zero;
 
     private void Start()
     {
@@ -27,4 +27,7 @@ public class HealthComponent : MonoBehaviour
         OnDamaged?.Invoke(m_CurrentHealth, m_MaxHealth, damage);
         if (m_CurrentHealth == 0) { OnDead?.Invoke(causer); }
     }
+
+    public Vector3 GetRespawnPoint() { return m_RespawnLocation; }
+    public void SetRespawnPoint(Vector3 dir) { m_RespawnLocation = dir; }
 }

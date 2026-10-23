@@ -112,7 +112,7 @@ public class MovementMech : MonoBehaviour
         }
         else
         {
-            //Debug.Log($"called {Time.time}");
+            Debug.Log($"called {Time.time}");
             m_CoyoteTimeBeginning = Time.time;
         }
 

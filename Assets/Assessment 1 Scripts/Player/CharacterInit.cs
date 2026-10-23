@@ -4,6 +4,6 @@ public class CharacterInit : MonoBehaviour
 {
     public void init()
     {
-        Debug.Log("Spawned in from Player Manager");
+        //Debug.Log("Spawned in from Player Manager");
     }
 }

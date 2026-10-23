@@ -30,7 +30,7 @@ public class JumpStates : MonoBehaviour
             {
                 case (true, false):
                     //Leaving ground but not by jumping
-                    if (m_RB.linearVelocityY > 0)
+                    if (m_RB.linearVelocityY > 0.1f)
                         m_JumpState = PlayerJumpState.Rising;
                     else
                         m_JumpState = PlayerJumpState.Falling;
@@ -81,10 +81,10 @@ public class JumpStates : MonoBehaviour
                     break;
                 case (PlayerJumpState.Falling):
                     //Player falling in jump
-                    JumpFalling();
+                     JumpFalling();
                     break;
             }
-            Debug.Log(_jumpState);
+            //Debug.Log(_jumpState);
         }
     }
     #endregion
