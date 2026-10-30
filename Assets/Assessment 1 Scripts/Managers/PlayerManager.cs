@@ -1,8 +1,11 @@
+using System;
 using Unity.VectorGraphics;
 using UnityEngine;
 
 public class PlayerManager : MonoBehaviour
 {
+    public event EventHandler<GameObject> SpawnedPlayer;
+
     [SerializeField] private GameObject m_PlayerPrefab;
     private GameObject m_PlayerRef;
 
@@ -21,6 +24,7 @@ public class PlayerManager : MonoBehaviour
     {
         m_PlayerRef = Instantiate(m_PlayerPrefab, m_HealthComponent.GetRespawnPoint(), Quaternion.identity);
         m_PlayerRef.GetComponent<CharacterInit>().init();
+        SpawnedPlayer?.Invoke(this, m_PlayerRef);
 
         Vector3 camPos = new Vector3(m_HealthComponent.GetRespawnPoint().x, m_HealthComponent.GetRespawnPoint().y, -10);
         m_CameraRef = Instantiate(m_CameraPrefab, camPos, Quaternion.identity);

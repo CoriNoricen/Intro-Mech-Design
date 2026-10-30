@@ -6,6 +6,7 @@ TagManager:
   tags:
   - LightHolder
   - GroundController
+  - PlayerController
   layers:
   - Default
   - TransparentFX
