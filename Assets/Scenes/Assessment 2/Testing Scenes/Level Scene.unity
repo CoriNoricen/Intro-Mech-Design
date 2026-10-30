@@ -165,8 +165,8 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   speed: -0.7
-  m_EndPoint: 0
-  m_StartPoint: 0
+  m_EndPoint: -8.56
+  m_StartPoint: 9.5
 --- !u!212 &19084739
 SpriteRenderer:
   serializedVersion: 2
@@ -1055,8 +1055,8 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   speed: -0.5
-  m_EndPoint: 0
-  m_StartPoint: 0
+  m_EndPoint: -8.56
+  m_StartPoint: 9.5
 --- !u!212 &243991645
 SpriteRenderer:
   serializedVersion: 2
@@ -1495,8 +1495,8 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   speed: -0.2
-  m_EndPoint: 0
-  m_StartPoint: 0
+  m_EndPoint: -8.56
+  m_StartPoint: 9.5
 --- !u!212 &345407096
 SpriteRenderer:
   serializedVersion: 2
@@ -2088,8 +2088,8 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   speed: -1.2
-  m_EndPoint: 0
-  m_StartPoint: 0
+  m_EndPoint: -8.56
+  m_StartPoint: 9
 --- !u!212 &620651513
 SpriteRenderer:
   serializedVersion: 2
@@ -2228,8 +2228,8 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   speed: -0.35
-  m_EndPoint: 0
-  m_StartPoint: 0
+  m_EndPoint: -8.56
+  m_StartPoint: 9.5
 --- !u!212 &812066562
 SpriteRenderer:
   serializedVersion: 2
@@ -2335,8 +2335,8 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   speed: -0.9
-  m_EndPoint: 0
-  m_StartPoint: 0
+  m_EndPoint: -8.56
+  m_StartPoint: 9
 --- !u!212 &832044627
 SpriteRenderer:
   serializedVersion: 2
@@ -2442,8 +2442,8 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   speed: -0.35
-  m_EndPoint: 0
-  m_StartPoint: 0
+  m_EndPoint: -8.56
+  m_StartPoint: 9.5
 --- !u!212 &892410532
 SpriteRenderer:
   serializedVersion: 2
@@ -2884,8 +2884,8 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   speed: -0.9
-  m_EndPoint: 0
-  m_StartPoint: 0
+  m_EndPoint: -8.56
+  m_StartPoint: 9
 --- !u!212 &953055083
 SpriteRenderer:
   serializedVersion: 2
@@ -2991,8 +2991,8 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   speed: -0.5
-  m_EndPoint: 0
-  m_StartPoint: 0
+  m_EndPoint: -8.56
+  m_StartPoint: 9.5
 --- !u!212 &1005976825
 SpriteRenderer:
   serializedVersion: 2
@@ -3133,8 +3133,8 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   speed: -0.7
-  m_EndPoint: 0
-  m_StartPoint: 0
+  m_EndPoint: -8.56
+  m_StartPoint: 9.5
 --- !u!212 &1243442911
 SpriteRenderer:
   serializedVersion: 2
@@ -3306,8 +3306,8 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   speed: -1
-  m_EndPoint: 0
-  m_StartPoint: 0
+  m_EndPoint: -8.56
+  m_StartPoint: 9
 --- !u!212 &1388771914
 SpriteRenderer:
   serializedVersion: 2
@@ -3413,8 +3413,8 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   speed: -0.2
-  m_EndPoint: 0
-  m_StartPoint: 0
+  m_EndPoint: -8.56
+  m_StartPoint: 9.5
 --- !u!212 &1435296901
 SpriteRenderer:
   serializedVersion: 2
@@ -3520,8 +3520,8 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   speed: -0.8
-  m_EndPoint: 0
-  m_StartPoint: 0
+  m_EndPoint: -8.56
+  m_StartPoint: 9
 --- !u!212 &1445607915
 SpriteRenderer:
   serializedVersion: 2
@@ -4133,7 +4133,7 @@ GameObject:
   m_Component:
   - component: {fileID: 1710557207}
   m_Layer: 0
-  m_Name: Background
+  m_Name: Background (MULTIPLY POINTS BY ROOT?)
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
@@ -4148,8 +4148,8 @@ Transform:
   m_GameObject: {fileID: 1710557206}
   serializedVersion: 2
   m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
-  m_LocalPosition: {x: 0, y: 0, z: 0}
-  m_LocalScale: {x: 0.99999994, y: 0.99999994, z: 0.99999994}
+  m_LocalPosition: {x: 0, y: 5.32, z: 0}
+  m_LocalScale: {x: 3, y: 3, z: 3}
   m_ConstrainProportionsScale: 1
   m_Children:
   - {fileID: 1331855039}
@@ -4210,8 +4210,8 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   speed: -1.2
-  m_EndPoint: 0
-  m_StartPoint: 0
+  m_EndPoint: -8.56
+  m_StartPoint: 9
 --- !u!212 &1775872430
 SpriteRenderer:
   serializedVersion: 2
@@ -4317,8 +4317,8 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   speed: -1.1
-  m_EndPoint: 0
-  m_StartPoint: 0
+  m_EndPoint: -8.56
+  m_StartPoint: 9
 --- !u!212 &1849976286
 SpriteRenderer:
   serializedVersion: 2
@@ -4424,8 +4424,8 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   speed: -0.8
-  m_EndPoint: 0
-  m_StartPoint: 0
+  m_EndPoint: -8.56
+  m_StartPoint: 9
 --- !u!212 &1902675049
 SpriteRenderer:
   serializedVersion: 2
@@ -4622,8 +4622,8 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   speed: -1
-  m_EndPoint: 0
-  m_StartPoint: 0
+  m_EndPoint: -8.56
+  m_StartPoint: 9
 --- !u!212 &1938555239
 SpriteRenderer:
   serializedVersion: 2
@@ -4762,8 +4762,8 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   speed: -1.1
-  m_EndPoint: 0
-  m_StartPoint: 0
+  m_EndPoint: -8.56
+  m_StartPoint: 9
 --- !u!212 &2059548332
 SpriteRenderer:
   serializedVersion: 2

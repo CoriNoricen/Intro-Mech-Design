@@ -29,4 +29,9 @@ public class PlayerManager : MonoBehaviour
         Vector3 camPos = new Vector3(m_HealthComponent.GetRespawnPoint().x, m_HealthComponent.GetRespawnPoint().y, -10);
         m_CameraRef = Instantiate(m_CameraPrefab, camPos, Quaternion.identity);
     }
+
+    public void Test()
+    {
+        Debug.Log("Well");
+    }
 }
