@@ -18,8 +18,6 @@ public class Test : MonoBehaviour
         //SceneManager.SetActiveScene(SceneManager.GetSceneAt(1));
 
         charInit = GameObject.FindFirstObjectByType<PlayerManager>();
-
-        charInit.Test();
     }
 
 }
