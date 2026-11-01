@@ -3,7 +3,7 @@ using UnityEditor;
 using UnityEngine;
 using UnityEngine.InputSystem;
 
-public class JumpStates : MonoBehaviour
+public class JumpStates : CharacterInit
 {
     private Rigidbody2D m_RB;
     private MovementMech m_MovementMech;
@@ -107,6 +107,8 @@ public class JumpStates : MonoBehaviour
     #region Jump Functions
     private void JumpRising()
     {
+        ApplyJuice("jump");
+
         m_MovementMech.JumpRising();
         m_ColliderMech.JumpRising();
 
@@ -137,6 +139,8 @@ public class JumpStates : MonoBehaviour
 
     private void JumpPeak()
     {
+        ApplyJuice("JumptoFall");
+
         m_MovementMech.JumpPeak();
 
         StartCoroutine(StartFalling());
@@ -154,6 +158,8 @@ public class JumpStates : MonoBehaviour
 
     private void JumpFalling()
     {
+        ApplyJuice("Fall");
+
         m_MovementMech.JumpFalling();
         m_ColliderMech.JumpRising();
 
@@ -169,6 +175,8 @@ public class JumpStates : MonoBehaviour
     {
         m_MovementMech.JumpLanded();
         m_ColliderMech.JumpLanded();
+        
+        ApplyJuice();
     }
     #endregion
 }

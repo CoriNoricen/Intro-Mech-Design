@@ -56,11 +56,15 @@ public class CharacterMovement : CharacterInit
                 m_RB.sharedMaterial = m_PhysicsMaterial[1];
                 m_FrictionMaterial = true;
             }
+
+            HoldJuice("Idle");
+            if (m_JS.m_JumpState == JumpStates.PlayerJumpState.Landed)
+                ApplyJuice("Idle");
+
         }
         else
         {
             if (m_IsMoveActive) { return; }
-
             m_IsMoveActive = true;
 
             if (m_FrictionMaterial)
@@ -70,6 +74,11 @@ public class CharacterMovement : CharacterInit
             }
 
             m_CMove = StartCoroutine(C_MoveUpdate());
+
+            HoldJuice("Run");
+            if (m_JS.m_JumpState == JumpStates.PlayerJumpState.Landed)
+                ApplyJuice("Run");
+
         }
     }
 
@@ -161,6 +170,8 @@ public class CharacterMovement : CharacterInit
         {
             interactable.Interact(gameObject);
         }
+
+        ApplyJuice("Attack");
     }
 
     public void CrouchPerformed()
@@ -178,6 +189,8 @@ public class CharacterMovement : CharacterInit
         {
             phaseable.RemoveCollision(gameObject);
         }
+
+        ApplyJuice("CrouchStart");
     }
     public void CrouchCanceled()
     {
@@ -186,6 +199,8 @@ public class CharacterMovement : CharacterInit
 
         m_SprintSpeed = 1;
         m_MoveJumpModifier = 1.0f;
+
+        ApplyJuice();
     }
 
     private IEnumerator C_CrouchUpdate()

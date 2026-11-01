@@ -1,9 +1,8 @@
+using System;
 using UnityEngine;
 
-public class CharacterInit : MonoBehaviour
+public class CharacterInit : PlayerJuiceController
 {
-    [SerializeField] protected Entities m_PlayerSO;
-
     public void init()
     {
 

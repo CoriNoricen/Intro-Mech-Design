@@ -1,7 +1,7 @@
 using UnityEngine;
 using UnityEngine.InputSystem;
 
-public class CharacterHandling : MonoBehaviour
+public class CharacterHandling : CharacterInit
 {
     private CharacterMovement m_CharacterMovement;
     private PlayerControls m_ActionMap;

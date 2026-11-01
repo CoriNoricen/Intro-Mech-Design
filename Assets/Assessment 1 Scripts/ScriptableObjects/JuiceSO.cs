@@ -5,7 +5,7 @@ using UnityEngine;
 [CreateAssetMenu(fileName = "JuiceSO", menuName = "Scriptable Objects/JuiceSO")]
 public class JuiceSO : ScriptableObject
 {
-    private int m_AnimNo = -1;
+    private string m_PreviousAnimation = "";
     public Animator m_Animator = null;
 
     private int m_SoundNo = -1;
@@ -17,17 +17,10 @@ public class JuiceSO : ScriptableObject
     public float m_HitStopDuration = 0.1f;
 
 
-    public void PlayAnimation(int animationNo)
+    public void PlayAnimation(string animationNo)
     {
-        Debug.Log(m_Animator.GetCurrentAnimatorClipInfoCount(m_Animator.layerCount - 1));
-        try
-        {
+        if (m_Animator != null)
             m_Animator.Play(animationNo);
-        }
-        catch (Exception ex)
-        {
-            Debug.Log(ex);
-        }
     }
 
     public void PlaySound(int soundNo)
