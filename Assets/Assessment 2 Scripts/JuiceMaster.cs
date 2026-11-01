@@ -1,18 +1,27 @@
 using UnityEngine;
 
-public interface JuiceMaster
+public class JuiceMaster
 {
-    public void PlayAnimation();
+    private Animation m_Animation;
+    private AudioSource m_AudioSource;
 
-    public void PlaySound();
+    public static void CameraShake()
+    {
 
-    public void PlayParticles();
+    }
 
-    public void CameraShake();
+    public static void WarpTime()
+    {
 
-    public void WarpTime();
+    }
 
-    public void StopWarpTime();
+    public static void StopWarpTime()
+    {
 
-    public void HitStop();
+    }
+
+    public static void HitStop()
+    {
+
+    }
 }
