@@ -57,9 +57,10 @@ public class CharacterMovement : CharacterInit
                 m_FrictionMaterial = true;
             }
 
-            HoldJuice("Idle");
-            if (m_JS.m_JumpState == JumpStates.PlayerJumpState.Landed)
-                ApplyJuice("Idle");
+            //applies juice
+            m_PlayerJuiceController.HoldPrimaryJuice("Idle");
+            if (m_JS.m_JumpState == JumpStates.PlayerJumpState.Landed && !m_IsCrouched)
+                m_PlayerJuiceController.ApplyJuice("Idle");
 
         }
         else
@@ -75,10 +76,11 @@ public class CharacterMovement : CharacterInit
 
             m_CMove = StartCoroutine(C_MoveUpdate());
 
-            HoldJuice("Run");
-            if (m_JS.m_JumpState == JumpStates.PlayerJumpState.Landed)
-                ApplyJuice("Run");
-
+            //applies juice
+            m_PlayerJuiceController.FlipSprite((int)direction);
+            m_PlayerJuiceController.HoldPrimaryJuice("Run");
+            if (m_JS.m_JumpState == JumpStates.PlayerJumpState.Landed && !m_IsCrouched)
+                m_PlayerJuiceController.ApplyJuice("Run");
         }
     }
 
@@ -168,10 +170,18 @@ public class CharacterMovement : CharacterInit
 
         if (col != null && col.transform.root.TryGetComponent<IInteractable>(out var interactable))
         {
-            interactable.Interact(gameObject);
+            m_PlayerJuiceController.IsInteracting();
+            //add ladder check here
+            StartCoroutine(AttackInteraction(interactable));
         }
 
-        ApplyJuice("Attack");
+        m_PlayerJuiceController.ApplyJuice("Attack");
+    }
+
+    private IEnumerator AttackInteraction(IInteractable interactable)
+    {
+        yield return new WaitForSeconds(0.5f);
+        interactable.Interact(gameObject);
     }
 
     public void CrouchPerformed()
@@ -190,7 +200,9 @@ public class CharacterMovement : CharacterInit
             phaseable.RemoveCollision(gameObject);
         }
 
-        ApplyJuice("CrouchStart");
+        m_PlayerJuiceController.HoldSecondaryJuice("CrouchStart");
+        if (m_JS.m_JumpState == JumpStates.PlayerJumpState.Landed)
+            m_PlayerJuiceController.ApplyJuice("CrouchStart");
     }
     public void CrouchCanceled()
     {
@@ -200,7 +212,8 @@ public class CharacterMovement : CharacterInit
         m_SprintSpeed = 1;
         m_MoveJumpModifier = 1.0f;
 
-        ApplyJuice();
+        m_PlayerJuiceController.HoldSecondaryJuice("");
+        m_PlayerJuiceController.ApplyJuice("CrouchEnd");
     }
 
     private IEnumerator C_CrouchUpdate()

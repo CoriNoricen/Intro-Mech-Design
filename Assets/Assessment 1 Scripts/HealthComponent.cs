@@ -12,7 +12,7 @@ public class HealthComponent : MonoBehaviour
 
 
     //[SerializeField] private Vector3 m_RespawnLocation;
-    private static Vector3 m_RespawnLocation = Vector3.zero;
+    private static Vector3 m_RespawnLocation = new Vector3(0, 1, 0);
 
     private void Start()
     {

@@ -107,7 +107,7 @@ public class JumpStates : CharacterInit
     #region Jump Functions
     private void JumpRising()
     {
-        ApplyJuice("jump");
+        m_PlayerJuiceController.ApplyJuice("jump");
 
         m_MovementMech.JumpRising();
         m_ColliderMech.JumpRising();
@@ -139,7 +139,7 @@ public class JumpStates : CharacterInit
 
     private void JumpPeak()
     {
-        ApplyJuice("JumptoFall");
+        m_PlayerJuiceController.ApplyJuice("JumptoFall");
 
         m_MovementMech.JumpPeak();
 
@@ -158,7 +158,7 @@ public class JumpStates : CharacterInit
 
     private void JumpFalling()
     {
-        ApplyJuice("Fall");
+        m_PlayerJuiceController.ApplyJuice("Fall");
 
         m_MovementMech.JumpFalling();
         m_ColliderMech.JumpRising();
@@ -175,8 +175,8 @@ public class JumpStates : CharacterInit
     {
         m_MovementMech.JumpLanded();
         m_ColliderMech.JumpLanded();
-        
-        ApplyJuice();
+
+        m_PlayerJuiceController.ApplyJuice();
     }
     #endregion
 }
