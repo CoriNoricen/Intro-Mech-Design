@@ -12,8 +12,29 @@ EditorBuildSettings:
     path: Assets/Scenes/Assessment 1/Master Scene.unity
     guid: 32a70a2cac012314bb210f9ade7ca25b
   - enabled: 1
+    path: Assets/Scenes/Assessment 2/Menu Manager.unity
+    guid: 1f23d2faef4bcc64cbc6855de5458bb5
+  - enabled: 1
+    path: Assets/Scenes/Assessment 2/Main Menu Scene.unity
+    guid: feb8a23374e8d7040a785d397a0db4f5
+  - enabled: 1
+    path: Assets/Scenes/Assessment 2/Testing Scenes/Opening Scene.unity
+    guid: 38f1594324291524f873cba691322f04
+  - enabled: 1
+    path: Assets/Scenes/Assessment 2/Testing Scenes/Win Scene.unity
+    guid: ce119eba365ff0d44b1d8d03b0d03ff8
+  - enabled: 1
+    path: Assets/Scenes/Assessment 2/Testing Scenes/Lose Scene.unity
+    guid: d42ccd62fb007a14fbe0f16c1b132a94
+  - enabled: 1
     path: Assets/Scenes/Assessment 1/Player Scene.unity
     guid: f414c7fc32322b54eb9c6e4cc5849727
+  - enabled: 1
+    path: Assets/Scenes/Assessment 2/UI Scene.unity
+    guid: 7550297eb8f092547aa433b8c5460de3
+  - enabled: 1
+    path: Assets/Scenes/Assessment 2/Testing Scenes/Level Scene.unity
+    guid: ac24acca2a30eda428102482be54111c
   m_configObjects:
     com.unity.input.settings.actions: {fileID: -944628639613478452, guid: 2bcd2660ca9b64942af0de543d8d7100, type: 3}
   m_UseUCBPForAssetBundles: 0
