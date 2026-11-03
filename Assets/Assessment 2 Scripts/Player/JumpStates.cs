@@ -176,7 +176,9 @@ public class JumpStates : CharacterInit
         m_MovementMech.JumpLanded();
         m_ColliderMech.JumpLanded();
 
-        m_PlayerJuiceController.ApplyDefaultJuice(PlayerJuiceController.PlayerStates.Falling);
+        //CHANGE TO ONLY PLAY ON LONG FALLS
+        //m_PlayerJuiceController.ApplyDefaultJuice(PlayerJuiceController.PlayerStates.Falling);
+        m_PlayerJuiceController.ApplyJuice(PlayerJuiceController.PlayerStates.Landing);
     }
     #endregion
 }

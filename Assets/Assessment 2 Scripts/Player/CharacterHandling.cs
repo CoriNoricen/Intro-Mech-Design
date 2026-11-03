@@ -14,7 +14,7 @@ public class CharacterHandling : CharacterInit
     }
 
     #region Bindings
-    private void OnEnable()
+    public void OnEnable()
     {
         m_ActionMap.Enable();
 
@@ -33,7 +33,7 @@ public class CharacterHandling : CharacterInit
         m_ActionMap.Default.SprintHoriz.canceled += Handle_SprintCancelled;
     }
 
-    private void OnDisable()
+    public void OnDisable()
     {
         m_ActionMap.Disable();
 

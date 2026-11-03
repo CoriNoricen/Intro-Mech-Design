@@ -10,6 +10,11 @@ public class CameraTracker : MonoBehaviour
         m_PlayerRef = GameObject.FindGameObjectWithTag("Player");
     }
 
+    public Vector3 FindPlayerPos()
+    {
+        return new Vector3(m_PlayerRef.transform.position.x, m_PlayerRef.transform.position.y + m_PlayerHeight, m_PlayerRef.transform.position.z);
+    }
+
     private void FixedUpdate()
     {
         if (m_PlayerRef == null) return;

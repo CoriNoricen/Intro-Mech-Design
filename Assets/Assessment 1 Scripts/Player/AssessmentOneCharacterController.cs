@@ -30,6 +30,8 @@ public class AssessmentOneCharacterController : MonoBehaviour
 
     private void Handle_OnPlayerDead(MonoBehaviour causer)
     {
+        m_HealthComponent.ResetHealth();
+
         gameObject.transform.position = m_HealthComponent.GetRespawnPoint();
         gameObject.GetComponent<Rigidbody2D>().linearVelocity = Vector3.zero;
     }

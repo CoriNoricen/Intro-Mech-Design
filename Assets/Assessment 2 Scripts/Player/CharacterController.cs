@@ -26,11 +26,12 @@ public class CharacterController : CharacterInit
     private void Handle_OnHealthDamage(float currentHealth, float maxHealth, float inboundDamage)
     {
 
+        gameObject.transform.position = m_HealthComponent.GetRespawnPoint();
+        gameObject.GetComponent<Rigidbody2D>().linearVelocity = Vector3.zero;
     }
 
     private void Handle_OnPlayerDead(MonoBehaviour causer)
     {
-        gameObject.transform.position = m_HealthComponent.GetRespawnPoint();
-        gameObject.GetComponent<Rigidbody2D>().linearVelocity = Vector3.zero;
+        m_HealthComponent.ResetHealth();
     }
 }

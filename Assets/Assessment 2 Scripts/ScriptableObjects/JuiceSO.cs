@@ -1,5 +1,6 @@
 using System;
 using System.Collections;
+using Unity.VisualScripting;
 using UnityEngine;
 using UnityEngine.Audio;
 
@@ -24,11 +25,18 @@ public class JuiceSO : ScriptableObject
             m_Animator.Play(animationNo);
     }
 
-    public void PlaySound(int soundNo, bool looping = true)
+    public void PlaySound(string soundName, bool looping = true)
     {
-        //take in string (name of audio clip) and find it using foreach here
         m_AudioSource.loop = looping;
-        m_AudioSource.PlayOneShot(m_AudioClips[soundNo]);
+
+        foreach (AudioClip ac in m_AudioClips)
+        {
+            if (ac.name == soundName)
+            {
+                m_AudioSource.PlayOneShot(ac);
+                return;
+            }
+        }
     }
 
     public void StopSound()
@@ -46,21 +54,23 @@ public class JuiceSO : ScriptableObject
 
     public IEnumerator CameraShake(float strength, float duration)
     {
-        Vector3 originalPos = Camera.main.transform.localPosition;
+        Vector3 pos = Camera.main.GetComponent<CameraTracker>().FindPlayerPos();
+        Vector3 originalPos = new Vector3(pos.x, pos.y, Camera.main.transform.position.z);
         float elapsed = 0.0f;
 
+        Camera.main.transform.position = originalPos;
         while (elapsed < duration)
         {
-            float x = UnityEngine.Random.Range(-1f, 1f) * strength;
-            float y = UnityEngine.Random.Range(-1f, 1f) * strength;
+            float x = UnityEngine.Random.Range(-1f, 1f) * strength * ((duration - elapsed) / duration);
+            float y = UnityEngine.Random.Range(-1f, 1f) * strength * ((duration - elapsed) / duration);
 
-            Camera.main.transform.localPosition = new Vector3(originalPos.x + x, originalPos.y + y, originalPos.z);
+            Camera.main.transform.position = new Vector3(originalPos.x + x, originalPos.y + y, originalPos.z);
 
             elapsed += Time.deltaTime;
             yield return null;
         }
 
-        Camera.main.transform.localPosition = originalPos;
+        Camera.main.transform.position = originalPos;
     }
 
     public IEnumerator WarpTime(float newTime, float duration)

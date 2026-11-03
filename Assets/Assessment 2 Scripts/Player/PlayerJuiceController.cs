@@ -10,7 +10,9 @@ public class PlayerJuiceController : MonoBehaviour
     private SpriteRenderer m_SR;
     private BoxCollider2D m_BC;
     private Rigidbody2D m_RB;
+    [SerializeField] private ParticleSystem m_RunningParticle;
     private HealthComponent m_HealthComponent;
+    private CharacterHandling m_CharacterHandling;
 
     #region playerState enum
     public enum PlayerStates
@@ -24,9 +26,10 @@ public class PlayerJuiceController : MonoBehaviour
         JumpingToFalling,
         Falling,
         Attacking,
+        Landing,
         Climbing,
         Hurt,
-        Dead,
+        Dead
     };
     private PlayerStates m_PlayerState = 0;
     #endregion
@@ -48,6 +51,7 @@ public class PlayerJuiceController : MonoBehaviour
 
         m_RB = gameObject.transform.root.GetComponent<Rigidbody2D>();
         m_HealthComponent = gameObject.transform.root.GetComponent<HealthComponent>();
+        m_CharacterHandling = gameObject.transform.root.GetComponent<CharacterHandling>();
     }
 
     private void Start()
@@ -90,7 +94,7 @@ public class PlayerJuiceController : MonoBehaviour
         //can the current state be interrupted?
         if (m_DNIState > playerState)
         {
-            if (m_PlayerState > playerState)
+            if (m_PlayerState > playerState && !(m_PlayerState == PlayerStates.Falling && playerState == PlayerStates.Jumping))
                 return;
         }
 
@@ -110,20 +114,32 @@ public class PlayerJuiceController : MonoBehaviour
         {
             case PlayerStates.Dead:
                 m_PlayerSO.PlayAnimation("Death");
+                m_PlayerSO.StopSound();
+                m_PlayerSO.PlaySound("Dead");
                 break;
             case PlayerStates.Hurt:
                 m_PlayerSO.PlayAnimation("Hurt");
+                m_PlayerSO.StopSound();
+                m_PlayerSO.PlaySound("Hurt");
                 break;
             case PlayerStates.Climbing:
                 m_PlayerSO.PlayAnimation("Ladder");
                 break;
+            case PlayerStates.Landing:
+                m_PlayerSO.PlayAnimation("CrouchLanding");
+                m_PlayerSO.StopSound();
+                break;
             case PlayerStates.Attacking:
                 m_PlayerSO.PlayAnimation("Attack");
                 m_PlayerSO.StopSound();
-                m_PlayerSO.PlaySound(4);
+                m_PlayerSO.PlaySound("Sword Slash");
+                m_PlayerSO.PlaySound("Grunt");
+                m_RunningParticle.Play(true);
                 break;
             case PlayerStates.Falling:
                 m_PlayerSO.PlayAnimation("Fall");
+                m_PlayerSO.StopSound();
+                StopParticleSystem();
                 break;
             case PlayerStates.JumpingToFalling:
                 m_PlayerSO.PlayAnimation("JumptoFall");
@@ -131,24 +147,30 @@ public class PlayerJuiceController : MonoBehaviour
             case PlayerStates.Jumping:
                 m_PlayerSO.PlayAnimation("jump");
                 m_PlayerSO.StopSound();
-                m_PlayerSO.PlaySound(1);
+                m_PlayerSO.PlaySound("Jump");
+                StopParticleSystem();
                 break;
             case PlayerStates.EndCrouching:
                 m_PlayerSO.PlayAnimation("CrouchEnd");
                 break;
             case PlayerStates.Crouching:
                 m_PlayerSO.PlayAnimation("Croush");
+                m_PlayerSO.StopSound();
+                m_PlayerSO.PlaySound("Running");
+                m_RunningParticle.Play(true);
                 break;
             case PlayerStates.StartCrouching:
                 m_PlayerSO.PlayAnimation("CrouchStart");
                 break;
             case PlayerStates.Walking:
                 m_PlayerSO.PlayAnimation("Run");
-                m_PlayerSO.PlaySound(3);
+                m_PlayerSO.PlaySound("Running");
+                m_RunningParticle.Play(true);
                 break;
             default:
                 m_PlayerSO.PlayAnimation("Idle");
                 m_PlayerSO.StopSound();
+                StopParticleSystem();
                 break;
         }
         m_PlayerState = playerState;
@@ -171,7 +193,23 @@ public class PlayerJuiceController : MonoBehaviour
         }
     }
 
+    private void StopParticleSystem()
+    {
+        m_RunningParticle.Stop(true, ParticleSystemStopBehavior.StopEmitting);
+    }
+
+    public void CameraShake()
+    {
+        m_CharacterHandling.OnDisable();
+        StartCoroutine(m_PlayerSO.CameraShake(1, 2));
+    }
+    public void ReenableMovement()
+    {
+        m_CharacterHandling.OnEnable();
+    }
+
     private bool m_Flipped = false;
+    private int m_PSRunRotation = 180;
     public void FlipSprite(int direction)
     {
         //changes sprite when necessary
@@ -186,6 +224,13 @@ public class PlayerJuiceController : MonoBehaviour
         gameObject.transform.localPosition = new Vector3(
             gameObject.transform.localPosition.x * -1, gameObject.transform.localPosition.y, gameObject.transform.localPosition.z);
         m_BC.offset = new Vector2(m_BC.offset.x * -1, m_BC.offset.y);
+
+        //change particle system
+        m_RunningParticle.gameObject.transform.localPosition = new Vector3(
+            m_RunningParticle.gameObject.transform.localPosition.x * -1, m_RunningParticle.gameObject.transform.localPosition.y, m_RunningParticle.gameObject.transform.localPosition.z);
+        m_RunningParticle.gameObject.transform.eulerAngles = new Vector3(
+            m_RunningParticle.gameObject.transform.eulerAngles.x, m_RunningParticle.gameObject.transform.eulerAngles.y + m_PSRunRotation, m_RunningParticle.gameObject.transform.eulerAngles.z);
+        m_PSRunRotation *= -1;
     }
 
     private IEnumerator FindDefaultState()
