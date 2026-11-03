@@ -1,0 +1,12 @@
+<ui:UXML xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xmlns:ui="UnityEngine.UIElements" xmlns:uie="UnityEditor.UIElements" noNamespaceSchemaLocation="../../../UIElementsSchema/UIElements.xsd" editor-extension-mode="False">
+    <Style src="project://database/Assets/UI%20Elements/Menu/MenuStyles.uss?fileID=7433441132597879392&amp;guid=6e5968d5e5933954d9f08d796c7d72a6&amp;type=3#MenuStyles"/>
+    <ui:VisualElement name="Page" style="flex-grow: 1;">
+        <ui:VisualElement name="Menu" style="flex-grow: 0; top: 8%; align-items: center; justify-content: center; align-self: center; align-content: center; background-color: rgb(135, 135, 135); padding-left: 60px; padding-right: 60px; padding-top: 20px; padding-bottom: 20px; left: 14%; position: absolute; bottom: 8%; width: 624px; opacity: 0.2; visibility: visible; flex-direction: column; background-image: none; border-top-left-radius: 75px; border-top-right-radius: 75px; border-bottom-right-radius: 75px; border-bottom-left-radius: 75px; cursor: initial;">
+            <ui:Label text="A LADY" name="MainMenulbl" style="-unity-text-align: upper-center; -unity-text-outline-color: rgb(0, 0, 0); color: rgb(255, 255, 255); -unity-font-style: bold; -unity-font-definition: url(&quot;project://database/Assets/Unity%20Assets/BoldPixels/Assets/font/BoldPixels.otf?fileID=12800000&amp;guid=19b9bfe81b147ba4f91b639e7c1b07d9&amp;type=3#BoldPixels&quot;); font-size: 85px; top: 8%; position: absolute;"/>
+            <ui:VisualElement name="ButtonContainer" style="flex-grow: 1; width: 80%; position: absolute; top: 20%; bottom: 10%;">
+                <ui:Button text="Play" name="Playbtn" class="button" style="top: 20%;"/>
+                <ui:Button text="Exit" name="Exitbtn" class="button" style="top: 20%;"/>
+            </ui:VisualElement>
+        </ui:VisualElement>
+    </ui:VisualElement>
+</ui:UXML>
