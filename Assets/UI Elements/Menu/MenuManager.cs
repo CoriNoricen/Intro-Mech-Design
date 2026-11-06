@@ -1,11 +1,13 @@
 using UnityEngine;
+using UnityEngine.SceneManagement;
 using UnityEngine.UIElements;
 
-public class MenuHandler : MonoBehaviour
+public class MenuManager : Manager
 {
     private UIDocument m_UIDocument;
-    private Button m_Play;
-    private Button m_Exit;
+    private Button m_Play, m_Exit;
+    [SerializeField] string[] m_AddedScenes;
+    [SerializeField] string[] m_RemovedScenes;
 
     private void Awake()
     {
@@ -32,11 +34,11 @@ public class MenuHandler : MonoBehaviour
 
     private void Handle_PlayGame(ClickEvent clickEvent)
     {
-
+        InvokeChangeScene(m_AddedScenes, m_RemovedScenes);
     }
 
     private void Handle_Exit(ClickEvent clickEvent)
     {
-
+        InvokeChangeScene(m_AddedScenes, m_RemovedScenes);
     }
 }
