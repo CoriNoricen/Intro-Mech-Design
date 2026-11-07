@@ -19,6 +19,8 @@ public class JumpStates : CharacterInit
 
     [SerializeField] private float m_StartPeakGrav = 1.0f;
 
+    private float PlayerHardFallTime = float.MaxValue;
+
     #region Grounded variables
     private bool _isGrounded;
     private bool m_IsGrounded
@@ -169,6 +171,9 @@ public class JumpStates : CharacterInit
             m_IsJumpActive = true;
             m_CMove = StartCoroutine(C_JumpUpdate());
         }
+
+        //start falling counter here
+        PlayerHardFallTime = Time.time;
     }
 
     private void JumpLanded()
@@ -176,9 +181,11 @@ public class JumpStates : CharacterInit
         m_MovementMech.JumpLanded();
         m_ColliderMech.JumpLanded();
 
-        //CHANGE TO ONLY PLAY ON LONG FALLS
-        //m_PlayerJuiceController.ApplyDefaultJuice(PlayerJuiceController.PlayerStates.Falling);
-        m_PlayerJuiceController.ApplyJuice(PlayerJuiceController.PlayerStates.Landing);
+        m_PlayerJuiceController.ApplyDefaultJuice(PlayerJuiceController.PlayerStates.Falling);
+        //checks whether to play hard fall
+        if (Time.time - PlayerHardFallTime >= 1.75f)
+            m_PlayerJuiceController.ApplyJuice(PlayerJuiceController.PlayerStates.Landing);        
+
     }
     #endregion
 }

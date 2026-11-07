@@ -130,7 +130,7 @@ GameObject:
   - component: {fileID: 733589108}
   - component: {fileID: 733589109}
   m_Layer: 0
-  m_Name: AudioManager
+  m_Name: MusicManager
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
@@ -162,11 +162,11 @@ AudioSource:
   serializedVersion: 4
   OutputAudioMixerGroup: {fileID: 4466870190013008451, guid: 5b17a38b98e1a234a9905e3e9b695cbd, type: 2}
   m_audioClip: {fileID: 0}
-  m_Resource: {fileID: 8300000, guid: 87e780850d08d494fb7eb289de27f6c6, type: 3}
-  m_PlayOnAwake: 1
+  m_Resource: {fileID: 0}
+  m_PlayOnAwake: 0
   m_Volume: 1
   m_Pitch: 1
-  Loop: 0
+  Loop: 1
   Mute: 0
   Spatialize: 0
   SpatializePostEffects: 0
@@ -259,7 +259,7 @@ GameObject:
   - component: {fileID: 1012735685}
   - component: {fileID: 1012735684}
   m_Layer: 0
-  m_Name: GameManager
+  m_Name: MasterManager
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
@@ -274,9 +274,10 @@ MonoBehaviour:
   m_GameObject: {fileID: 1012735683}
   m_Enabled: 1
   m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 65e063d687b4bfb4f900c837438cfe4a, type: 3}
+  m_Script: {fileID: 11500000, guid: da9477974cd4b5e49a26d1d2adc716c4, type: 3}
   m_Name: 
   m_EditorClassIdentifier: '::'
+  m_AudioSource: {fileID: 733589109}
 --- !u!4 &1012735685
 Transform:
   m_ObjectHideFlags: 0

@@ -7,7 +7,7 @@
             <ui:Label text="YOU LOSE..." name="MainMenulbl" style="-unity-text-align: upper-center; -unity-text-outline-color: rgb(0, 0, 0); color: rgb(255, 255, 255); -unity-font-style: bold; -unity-font-definition: url(&quot;project://database/Assets/Unity%20Assets/BoldPixels/Assets/font/BoldPixels.otf?fileID=12800000&amp;guid=19b9bfe81b147ba4f91b639e7c1b07d9&amp;type=3#BoldPixels&quot;); font-size: 85px; top: 8%; position: absolute;"/>
             <ui:VisualElement name="ButtonContainer" style="flex-grow: 1; width: 80%; position: absolute; top: 20%; bottom: 10%;">
                 <ui:Button text="Retry" name="Playbtn" class="button" style="top: 20%;"/>
-                <ui:Button text="Quit Game" name="Exitbtn" class="button" style="top: 20%;"/>
+                <ui:Button text="Main Menu" name="Exitbtn" class="button" style="top: 20%;"/>
             </ui:VisualElement>
         </ui:VisualElement>
     </ui:VisualElement>

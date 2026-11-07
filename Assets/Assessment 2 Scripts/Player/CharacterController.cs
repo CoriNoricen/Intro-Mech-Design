@@ -3,6 +3,8 @@ using UnityEngine;
 public class CharacterController : CharacterInit
 {
     private HealthComponent m_HealthComponent;
+    private string[] m_AddedScenes = { "Lose Scene" };
+    private string[] m_RemovedScenes = { "Level Scene", "Player Scene", "UI Scene" };
 
     private void Awake()
     {
@@ -25,13 +27,12 @@ public class CharacterController : CharacterInit
 
     private void Handle_OnHealthDamage(float currentHealth, float maxHealth, float inboundDamage)
     {
-
         gameObject.transform.position = m_HealthComponent.GetRespawnPoint();
         gameObject.GetComponent<Rigidbody2D>().linearVelocity = Vector3.zero;
     }
 
     private void Handle_OnPlayerDead(MonoBehaviour causer)
     {
-        m_HealthComponent.ResetHealth();
+        StartCoroutine(Manager.InvokeChangeScene(m_AddedScenes, m_RemovedScenes));
     }
 }

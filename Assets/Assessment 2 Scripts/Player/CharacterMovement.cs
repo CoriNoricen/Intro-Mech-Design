@@ -176,7 +176,10 @@ public class CharacterMovement : CharacterInit
             StartCoroutine(AttackInteraction(interactable));
         }
 
-        m_PlayerJuiceController.ApplyJuice(PlayerJuiceController.PlayerStates.Attacking);
+        if (col.gameObject.name != "Ending")
+            m_PlayerJuiceController.ApplyJuice(PlayerJuiceController.PlayerStates.Attacking);
+        else
+            m_PlayerJuiceController.ApplyJuice(PlayerJuiceController.PlayerStates.StartCrouching);
     }
 
     private IEnumerator AttackInteraction(IInteractable interactable)

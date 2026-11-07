@@ -10,7 +10,7 @@ public class PlayerJuiceController : MonoBehaviour
     private SpriteRenderer m_SR;
     private BoxCollider2D m_BC;
     private Rigidbody2D m_RB;
-    [SerializeField] private ParticleSystem m_RunningParticle;
+    [SerializeField] private ParticleSystem m_RunningParticle, m_LandingParticleSystem;
     private HealthComponent m_HealthComponent;
     private CharacterHandling m_CharacterHandling;
 
@@ -128,6 +128,7 @@ public class PlayerJuiceController : MonoBehaviour
             case PlayerStates.Landing:
                 m_PlayerSO.PlayAnimation("CrouchLanding");
                 m_PlayerSO.StopSound();
+                m_LandingParticleSystem.Play();
                 break;
             case PlayerStates.Attacking:
                 m_PlayerSO.PlayAnimation("Attack");
