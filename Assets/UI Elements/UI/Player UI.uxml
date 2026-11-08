@@ -1,0 +1,3 @@
+<ui:UXML xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xmlns:ui="UnityEngine.UIElements" xmlns:uie="UnityEditor.UIElements" noNamespaceSchemaLocation="../../../UIElementsSchema/UIElements.xsd" editor-extension-mode="False">
+    <Style src="project://database/Assets/UI%20Elements/UI/Player%20Styles.uss?fileID=7433441132597879392&amp;guid=45cf6a04801556a4ea4827bda1184b81&amp;type=3#Player Styles"/>
+</ui:UXML>

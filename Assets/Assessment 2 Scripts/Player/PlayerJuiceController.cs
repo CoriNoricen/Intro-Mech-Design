@@ -63,6 +63,10 @@ public class PlayerJuiceController : MonoBehaviour
         m_PlayerSO.m_AudioSource = m_AudioSource;
         m_PlayerSO.m_Camera = Camera.main;
 
+        //prevent unwanted particle effects
+        m_RunningParticle.Stop();
+        m_LandingParticleSystem.Stop();
+
         m_HealthComponent.OnDamaged += Handle_OnHealthDamage;
         m_HealthComponent.OnDead += Handle_OnPlayerDead;
 
