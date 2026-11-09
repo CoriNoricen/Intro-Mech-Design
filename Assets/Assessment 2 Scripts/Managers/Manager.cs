@@ -20,13 +20,13 @@ public class Manager : MonoBehaviour
 
     public static IEnumerator InvokeChangeScene(string[] addedScene, string[] removedScene)
     {
-        yield return new WaitForSeconds(1);
+        yield return new WaitForSeconds(2);
         ChangeScene?.Invoke(addedScene, removedScene);
     }
 
     public static IEnumerator InvokeQuitGame()
     {
-        yield return new WaitForSeconds(1);
+        yield return new WaitForSeconds(2);
         QuitGame?.Invoke();
     }
 }

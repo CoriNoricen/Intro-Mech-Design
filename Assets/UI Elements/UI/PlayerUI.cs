@@ -5,7 +5,9 @@ public class PlayerUI : MonoBehaviour
 {
     [SerializeField] private Sprite[] m_Sprite = new Sprite[2];
     private Image[] m_Hearts = new Image[10];
+    private HealthComponent m_HealthComponent;
 
+    VisualElement m_HeartElement;
     private void Awake()
     {
         //container
@@ -14,15 +16,23 @@ public class PlayerUI : MonoBehaviour
         GetComponent<UIDocument>().rootVisualElement.Add(rootElement);
 
         //heart container
-        VisualElement heartElement = new VisualElement
+        m_HeartElement = new VisualElement
         {
             name = "Heart Container"
         };
-        heartElement.AddToClassList("heartimagecontainer");
-        rootElement.Add(heartElement);
+        m_HeartElement.AddToClassList("heartimagecontainer");
+        rootElement.Add(m_HeartElement);
+    }
 
-        //hearts
-        for (int i = 1; i <= 10; i++)
+    private void OnDestroy()
+    {
+        m_HealthComponent.OnDamaged += Handle_ChangeHealth;
+    }
+
+    public void SetHeartsInUI(HealthComponent healthComponent)
+    {
+        m_HealthComponent = healthComponent;
+        for (int i = 1; i <= healthComponent.GetMaxHealth(); i++)
         {
             m_Hearts[i - 1] = new Image
             {
@@ -30,15 +40,26 @@ public class PlayerUI : MonoBehaviour
             };
 
             m_Hearts[i - 1].AddToClassList("heartimage");
-            heartElement.Add(m_Hearts[i - 1]);
+            m_HeartElement.Add(m_Hearts[i - 1]);
         }
-    }
 
-    private void Start()
-    {
         foreach (Image image in m_Hearts)
         {
             image.sprite = m_Sprite[0];
         }
+
+        m_HealthComponent.OnDamaged += Handle_ChangeHealth;
+        m_HealthComponent.OnDead += Handle_NoHealth;
+    }
+
+    private void Handle_ChangeHealth(MonoBehaviour causer, float currentHealth, float maxHealth, float damage)
+    {
+        for (int i = (int)maxHealth - 1; i > currentHealth - 1; i--)
+            m_Hearts[i].sprite = m_Sprite[1];
+    }
+    private void Handle_NoHealth(MonoBehaviour causer)
+    {
+        foreach (Image heart in m_Hearts)
+            heart.sprite = m_Sprite[1];
     }
 }

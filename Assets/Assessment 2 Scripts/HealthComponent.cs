@@ -1,5 +1,6 @@
 using System;
 using System.Collections;
+using System.Runtime.InteropServices.WindowsRuntime;
 using Unity.VisualScripting;
 using UnityEngine;
 
@@ -20,6 +21,8 @@ public class HealthComponent : MonoBehaviour
     {
         m_CurrentHealth = m_MaxHealth;
     }
+
+    public float GetMaxHealth() { return m_MaxHealth; }
 
     public void ApplyDamage(float damage, MonoBehaviour causer)
     {
