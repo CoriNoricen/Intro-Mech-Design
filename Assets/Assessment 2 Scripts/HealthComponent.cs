@@ -5,7 +5,7 @@ using UnityEngine;
 
 public class HealthComponent : MonoBehaviour
 {
-    public event Action<float, float, float> OnDamaged;
+    public event Action<MonoBehaviour, float, float, float> OnDamaged;
     public event Action<MonoBehaviour> OnDead;
 
     [SerializeField] private float m_MaxHealth = 1;
@@ -29,16 +29,14 @@ public class HealthComponent : MonoBehaviour
         float change = Mathf.Min(m_CurrentHealth, damage);
         m_CurrentHealth -= change;
 
-        if (m_CurrentHealth == 0) { OnDead?.Invoke(causer); }
-        else { OnDamaged?.Invoke(m_CurrentHealth, m_MaxHealth, damage); }
-
-        StartCoroutine(Invincibility());
+        if (m_CurrentHealth == 0) { OnDead?.Invoke(causer); StartCoroutine(Invincibility(2.5f)); }
+        else { OnDamaged?.Invoke(causer, m_CurrentHealth, m_MaxHealth, damage); StartCoroutine(Invincibility(0.5f)); }
     }
 
-    private IEnumerator Invincibility()
+    private IEnumerator Invincibility(float duration)
     {
         m_IsInvincible = true;
-        yield return new WaitForSeconds(1);
+        yield return new WaitForSeconds(duration);
         m_IsInvincible = false;
     }
 

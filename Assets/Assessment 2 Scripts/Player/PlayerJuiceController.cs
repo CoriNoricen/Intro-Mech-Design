@@ -1,4 +1,5 @@
 using System.Collections;
+using Unity.VisualScripting;
 using UnityEngine;
 
 public class PlayerJuiceController : MonoBehaviour
@@ -29,13 +30,16 @@ public class PlayerJuiceController : MonoBehaviour
         Landing,
         Climbing,
         Hurt,
-        Dead
+        Dead,
+        Ending
     };
     private PlayerStates m_PlayerState = 0;
     #endregion
 
     private PlayerStates m_DNIState = 0;
     private bool m_NotDead = true;
+
+    private AudioClip m_BigLanding;
 
     //animation flipper variable holder
     private int m_Direction = 1;
@@ -63,6 +67,13 @@ public class PlayerJuiceController : MonoBehaviour
         m_PlayerSO.m_AudioSource = m_AudioSource;
         m_PlayerSO.m_Camera = Camera.main;
 
+        foreach (AudioClip audioClips in m_PlayerSO.m_AudioClips)
+            if (audioClips.name == "Big Landing")
+            {
+                m_BigLanding = audioClips;
+                break;
+            }
+
         //prevent unwanted particle effects
         m_RunningParticle.Stop();
         m_LandingParticleSystem.Stop();
@@ -80,7 +91,7 @@ public class PlayerJuiceController : MonoBehaviour
         m_HealthComponent.OnDead -= Handle_OnPlayerDead;
     }
 
-    private void Handle_OnHealthDamage(float currentHealth, float maxHealth, float inboundDamage)
+    private void Handle_OnHealthDamage(MonoBehaviour causer, float currentHealth, float maxHealth, float inboundDamage)
     {
         ApplyJuice(PlayerStates.Hurt);
         DoNotInterrupt(PlayerStates.Hurt);
@@ -108,6 +119,9 @@ public class PlayerJuiceController : MonoBehaviour
     {
         if (m_DNIState == playerState)
         {
+            if (playerState == PlayerStates.Falling)
+                m_PlayerSO.PlaySound("Land");
+
             m_DNIState = 0;
             CheckJuice(m_DefaultState);
         }
@@ -116,15 +130,23 @@ public class PlayerJuiceController : MonoBehaviour
     {
         switch (playerState)
         {
+            case PlayerStates.Ending:
+                m_PlayerSO.PlayAnimation("Ending");
+                break;
             case PlayerStates.Dead:
+                DisableMovement();
                 m_PlayerSO.PlayAnimation("Death");
                 m_PlayerSO.StopSound();
                 m_PlayerSO.PlaySound("Dead");
+                m_PlayerSO.PlaySound("Death Cinematic");
+                StartCoroutine(m_PlayerSO.WarpTime(0.5f, 0.5f));
+                StartCoroutine(m_PlayerSO.ZoomCamera(2, 2));
                 break;
             case PlayerStates.Hurt:
                 m_PlayerSO.PlayAnimation("Hurt");
                 m_PlayerSO.StopSound();
                 m_PlayerSO.PlaySound("Hurt");
+                StartCoroutine(m_PlayerSO.Flash(m_SR, Color.red, 0.1f));
                 break;
             case PlayerStates.Climbing:
                 m_PlayerSO.PlayAnimation("Ladder");
@@ -132,12 +154,21 @@ public class PlayerJuiceController : MonoBehaviour
             case PlayerStates.Landing:
                 m_PlayerSO.PlayAnimation("CrouchLanding");
                 m_PlayerSO.StopSound();
+                Camera.main.GetComponent<AudioSource>().PlayOneShot(m_BigLanding);
                 m_LandingParticleSystem.Play();
                 break;
             case PlayerStates.Attacking:
-                m_PlayerSO.PlayAnimation("Attack");
                 m_PlayerSO.StopSound();
-                m_PlayerSO.PlaySound("Sword Slash");
+                if (m_RB.linearVelocityX != 0)
+                {
+                    m_PlayerSO.PlayAnimation("Dash-Attack");
+                    m_PlayerSO.PlaySound("Sword Slash Dash");
+                }
+                else
+                {
+                    m_PlayerSO.PlayAnimation("Attack");
+                    m_PlayerSO.PlaySound("Sword Slash");
+                }
                 m_PlayerSO.PlaySound("Grunt");
                 m_RunningParticle.Play(true);
                 break;
@@ -205,10 +236,15 @@ public class PlayerJuiceController : MonoBehaviour
 
     public void CameraShake()
     {
-        m_CharacterHandling.OnDisable();
+        DisableMovement();
         StartCoroutine(m_PlayerSO.CameraShake(1, 2));
     }
-    public void ReenableMovement()
+
+    public void DisableMovement()
+    {
+        m_CharacterHandling.OnDisable();
+    }
+    public void EnableMovement()
     {
         m_CharacterHandling.OnEnable();
     }

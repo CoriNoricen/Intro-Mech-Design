@@ -23,7 +23,7 @@ public class AssessmentOneCharacterController : MonoBehaviour
         m_HealthComponent.OnDead -= Handle_OnPlayerDead;
     }
 
-    private void Handle_OnHealthDamage(float currentHealth, float maxHealth, float inboundDamage)
+    private void Handle_OnHealthDamage(MonoBehaviour causer, float currentHealth, float maxHealth, float inboundDamage)
     {
 
     }

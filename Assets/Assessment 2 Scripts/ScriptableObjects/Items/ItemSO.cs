@@ -4,7 +4,7 @@ using UnityEngine;
 [CreateAssetMenu(fileName = "ItemSO", menuName = "Scriptable Objects/ItemSO")]
 public class Items : JuiceSO
 {
-    public string m_Name;
+    public string m_ItemName;
 
     private static int m_IDTracker;
     private int m_ID;
