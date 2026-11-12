@@ -1,0 +1,24 @@
+VisualElement {
+}
+
+#Container {
+    background-color: rgb(255, 255, 255);
+    left: 95%;
+    right: 95%;
+    top: 5%;
+}
+
+.fade-element {
+    opacity: 0;
+    transition-property: opacity;
+    transition-duration: 0.5s;
+    transition-timing-function: ease-in-out;
+}
+
+.fade-element.visible {
+    opacity: 1;
+}
+
+.fade-element.invisible {
+    opacity: 0;
+}

@@ -150,6 +150,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::UIManager
   m_Menus:
   - {fileID: 7964384402120521999, guid: 278b153dbd30dc04aad78d331bc32ecf, type: 3}
+  - {fileID: 4662852027579298019, guid: e3f1f9d26b495044bb37feb4c25e15fb, type: 3}
 --- !u!4 &1249554651
 Transform:
   m_ObjectHideFlags: 0

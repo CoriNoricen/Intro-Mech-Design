@@ -1,6 +1,7 @@
 using System.Collections;
 using System.Runtime.CompilerServices;
 using UnityEngine;
+using UnityEngine.SceneManagement;
 
 public class UIManager : MonoBehaviour
 {
@@ -10,7 +11,7 @@ public class UIManager : MonoBehaviour
     void Start()
     {
         CharacterInit.OnPlayerSpawned += Handle_FoundPlayer;
-        //do same with level
+        LevelManager.OnLevelInstantiated += Handle_FoundLevel;
     }
 
     private void OnDestroy()
@@ -20,6 +21,9 @@ public class UIManager : MonoBehaviour
 
     private void Handle_FoundPlayer(GameObject player)
     {
+        Scene scene = SceneManager.GetSceneByName("UI Scene");
+        SceneManager.SetActiveScene(scene);
+
         GameObject menu = Instantiate(m_Menus[0]);
         if (menu.TryGetComponent<PlayerUI>(out var playerUI))
         {
@@ -27,14 +31,11 @@ public class UIManager : MonoBehaviour
         }
     }
 
-    //private IEnumerator C_FindLevel()
-    //{
-    //    while (m_Level != null)
-    //    {
-    //        //m_Level = GameObject.FindFirstObjectByType<LevelInit>().gameObject;
-    //        yield return null;
-    //    }
+    private void Handle_FoundLevel(GameObject level)
+    {
+        Scene scene = SceneManager.GetSceneByName("UI Scene");
+        SceneManager.SetActiveScene(scene);
 
-    //    Instantiate(m_Menus[1]);
-    //}
+        GameObject menu = Instantiate(m_Menus[1]);
+    }
 }

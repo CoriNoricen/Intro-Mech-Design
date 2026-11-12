@@ -19,10 +19,10 @@ public class JuiceSO : ScriptableObject
     public float m_HitStopDuration = 0.1f;
 
 
-    public void PlayAnimation(string animationNo)
+    public void PlayAnimation(string animationName)
     {
         if (m_Animator != null)
-            m_Animator.Play(animationNo);
+            m_Animator.Play(animationName);
     }
 
     public void PlaySound(string soundName, bool looping = true)

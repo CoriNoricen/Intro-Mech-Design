@@ -7935,9 +7935,9 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::MenuHandler
   m_AddedScenesButtonOne:
+  - UI Scene
   - Level Scene
   - Player Scene
-  - UI Scene
   m_RemovedScenesButtonOne:
   - Lose Scene
   m_AddedScenesButtonTwo:
