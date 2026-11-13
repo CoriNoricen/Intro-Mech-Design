@@ -145,6 +145,7 @@ public class JumpStates : CharacterInit
         m_PlayerJuiceController.ApplyJuice(PlayerJuiceController.PlayerStates.JumpingToFalling);
 
         m_MovementMech.JumpPeak();
+        m_ColliderMech.JumpPeak();
 
         StartCoroutine(StartFalling());
     }
@@ -164,7 +165,7 @@ public class JumpStates : CharacterInit
         m_PlayerJuiceController.ApplyJuice(PlayerJuiceController.PlayerStates.Falling);
 
         m_MovementMech.JumpFalling();
-        m_ColliderMech.JumpRising();
+        m_ColliderMech.JumpFalling();
 
         //restart ground coroutine
         if (!m_IsJumpActive)

@@ -155,7 +155,7 @@ public class AssessmentOneJumpStates : MonoBehaviour
     private void JumpFalling()
     {
         m_MovementMech.JumpFalling();
-        m_ColliderMech.JumpRising();
+        m_ColliderMech.JumpFalling();
 
         //restart ground coroutine
         if (!m_IsJumpActive)
