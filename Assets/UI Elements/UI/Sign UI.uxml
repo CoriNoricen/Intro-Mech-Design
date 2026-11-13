@@ -1,8 +1,8 @@
 <ui:UXML xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xmlns:ui="UnityEngine.UIElements" xmlns:uie="UnityEditor.UIElements" noNamespaceSchemaLocation="../../../UIElementsSchema/UIElements.xsd" editor-extension-mode="False">
     <Style src="project://database/Assets/UI%20Elements/UI/Sign%20Styles.uss?fileID=7433441132597879392&amp;guid=8fb5bac1666bd824886f96590a22a6a8&amp;type=3#Sign Styles"/>
-    <ui:VisualElement name="Container" class="fade-element" style="flex-grow: 1; left: 5%; right: 5%; position: absolute; bottom: 70%;">
+    <ui:VisualElement name="Container" class="fade-element visible" style="flex-grow: 1; left: 5%; right: 5%; position: absolute; bottom: 70%;">
         <ui:VisualElement name="TextContainer" style="flex-grow: 1; left: 1%; right: 1%; position: absolute; bottom: 5%; top: 5%; background-color: rgb(0, 0, 0);">
-            <ui:Label text="Placement Text Placement Text Placement Text Placement Text Placement Text Placeme..." name="Label" style="left: 2%; right: 2%; position: absolute; top: 10%; bottom: 10%; -unity-font-definition: url(&quot;project://database/Assets/Unity%20Assets/BoldPixels/Assets/font/BoldPixels.ttf?fileID=12800000&amp;guid=71a55b0538d48354b87afab937af74d2&amp;type=3#BoldPixels&quot;); color: rgb(255, 255, 255); font-size: 78px; white-space: pre-wrap;"/>
+            <ui:Label text="WASD - Move&#10;E - Interact" name="Label" style="left: 2%; right: 2%; position: absolute; top: 10%; bottom: 10%; -unity-font-definition: url(&quot;project://database/Assets/Unity%20Assets/BoldPixels/Assets/font/BoldPixels.ttf?fileID=12800000&amp;guid=71a55b0538d48354b87afab937af74d2&amp;type=3#BoldPixels&quot;); color: rgb(255, 255, 255); font-size: 78px; white-space: pre-wrap;"/>
         </ui:VisualElement>
     </ui:VisualElement>
 </ui:UXML>

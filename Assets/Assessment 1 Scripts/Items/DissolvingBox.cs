@@ -1,0 +1,25 @@
+using RoamMoon.SimpleDissolve;
+using System.Collections;
+using UnityEngine;
+using UnityEngine.Rendering.Universal;
+
+public class DissolvingBox : MonoBehaviour, IInteractable
+{
+    [SerializeField] private SimpleDissolveEffect m_Dissolve;
+
+    public void Interact(GameObject interactor)
+    {
+        m_Dissolve.enabled = true;
+        StartCoroutine(DestroyBox());
+    }
+
+    private IEnumerator DestroyBox()
+    {
+        while (m_Dissolve.playing == true)
+        {
+            yield return new WaitForFixedUpdate();
+            if (m_Dissolve.playing == false)
+                Destroy(gameObject);
+        }
+    }
+}

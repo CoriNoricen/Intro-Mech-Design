@@ -104,7 +104,7 @@ GameObject:
   - component: {fileID: 6389579591267700115}
   - component: {fileID: 7171255108010391917}
   - component: {fileID: 2376309509248380209}
-  m_Layer: 0
+  m_Layer: 6
   m_Name: Sign v3
   m_TagString: Untagged
   m_Icon: {fileID: 0}

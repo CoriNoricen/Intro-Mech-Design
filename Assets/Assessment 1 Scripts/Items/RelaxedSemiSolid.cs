@@ -5,12 +5,12 @@ using UnityEngine.Tilemaps;
 public class RelaxedSemiSolid : MonoBehaviour, IPhaseable
 {
     [SerializeField] private float m_WaitTime = 0.4f;
-    private TilemapCollider2D m_Collider;
+    private BoxCollider2D m_Collider;
     private Coroutine m_CPhased;
 
     private void Awake()
     {
-        m_Collider = GetComponent<TilemapCollider2D>();
+        m_Collider = GetComponent<BoxCollider2D>();
     }
 
     public void RemoveCollision(GameObject interactor)

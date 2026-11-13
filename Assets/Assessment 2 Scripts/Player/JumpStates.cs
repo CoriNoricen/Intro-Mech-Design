@@ -18,6 +18,7 @@ public class JumpStates : CharacterInit
     private bool m_IsJumpActive;
 
     [SerializeField] private float m_StartPeakGrav = 1.0f;
+    [SerializeField] private float m_FallTime = 1.75f;
 
     private float PlayerHardFallTime = float.MaxValue;
 
@@ -183,8 +184,8 @@ public class JumpStates : CharacterInit
 
         m_PlayerJuiceController.ApplyDefaultJuice(PlayerJuiceController.PlayerStates.Falling);
         //checks whether to play hard fall
-        if (Time.time - PlayerHardFallTime >= 1.75f)
-            m_PlayerJuiceController.ApplyJuice(PlayerJuiceController.PlayerStates.Landing);        
+        if (Time.time - PlayerHardFallTime >= m_FallTime)
+            m_PlayerJuiceController.ApplyJuice(PlayerJuiceController.PlayerStates.Landing);
 
     }
     #endregion

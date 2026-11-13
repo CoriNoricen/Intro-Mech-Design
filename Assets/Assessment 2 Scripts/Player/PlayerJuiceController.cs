@@ -243,9 +243,12 @@ public class PlayerJuiceController : MonoBehaviour
     public void DisableMovement()
     {
         m_CharacterHandling.OnDisable();
+        StartCoroutine(EnableMovement());
     }
-    public void EnableMovement()
+    private IEnumerator EnableMovement()
     {
+        yield return new WaitForSeconds(1.4f);
+        ApplyDefaultJuice(PlayerStates.Landing);
         m_CharacterHandling.OnEnable();
     }
 
