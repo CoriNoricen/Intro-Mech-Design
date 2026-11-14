@@ -138,6 +138,7 @@ public class AssessmentOneJumpStates : MonoBehaviour
     private void JumpPeak()
     {
         m_MovementMech.JumpPeak();
+        m_ColliderMech.JumpPeak();
 
         StartCoroutine(StartFalling());
     }

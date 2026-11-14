@@ -9,6 +9,8 @@ public class Signpost : MonoBehaviour, IInteractable
     public SignUI m_SignUI;
     private Animator m_Animator;
 
+    [SerializeField] private AudioClip m_SoundEffect;
+
     private void Awake()
     {
         m_Animator = GetComponent<Animator>();
@@ -16,6 +18,7 @@ public class Signpost : MonoBehaviour, IInteractable
 
     public void Interact(GameObject interactor)
     {
+        Camera.main.GetComponent<AudioSource>().PlayOneShot(m_SoundEffect);
         m_Animator.Play(0);
         if (m_ShowText)
         {

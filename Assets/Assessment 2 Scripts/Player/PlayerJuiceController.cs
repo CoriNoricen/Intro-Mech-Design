@@ -11,7 +11,8 @@ public class PlayerJuiceController : MonoBehaviour
     private SpriteRenderer m_SR;
     private BoxCollider2D m_BC;
     private Rigidbody2D m_RB;
-    [SerializeField] private ParticleSystem m_RunningParticle, m_LandingParticleSystem;
+    [SerializeField] private ParticleSystem m_RunningParticleSystem, m_LandingParticleSystem, m_JumpingParticleSystem;
+    private ParticleSystem.MainModule m_RunningMain, m_LandingMain, m_JumpingMain;
     private HealthComponent m_HealthComponent;
     private CharacterHandling m_CharacterHandling;
 
@@ -39,10 +40,13 @@ public class PlayerJuiceController : MonoBehaviour
     private PlayerStates m_DNIState = 0;
     private bool m_NotDead = true;
 
-    private AudioClip m_BigLanding;
+    private AudioClip m_BigLanding, m_Landing;
 
     //animation flipper variable holder
     private int m_Direction = 1;
+
+    [SerializeField] private Transform m_RaycastPosition;
+    [SerializeField] private LayerMask m_GroundLayer;
 
     #region holding variables
     private PlayerStates m_DefaultState = PlayerStates.Idle;
@@ -67,22 +71,32 @@ public class PlayerJuiceController : MonoBehaviour
         m_PlayerSO.m_AudioSource = m_AudioSource;
         m_PlayerSO.m_Camera = Camera.main;
 
+        m_RunningMain = m_RunningParticleSystem.main;
+        m_LandingMain = m_LandingParticleSystem.main;
+        m_JumpingMain = m_JumpingParticleSystem.main;
+
         foreach (AudioClip audioClips in m_PlayerSO.m_AudioClips)
+        {
             if (audioClips.name == "Big Landing")
             {
                 m_BigLanding = audioClips;
-                break;
             }
+            else if (audioClips.name == "Land")
+            {
+                m_Landing = audioClips;
+            }
+        }
 
         //prevent unwanted particle effects
-        m_RunningParticle.Stop();
+        m_RunningParticleSystem.Stop();
         m_LandingParticleSystem.Stop();
+        m_JumpingParticleSystem.Stop();
 
         m_HealthComponent.OnDamaged += Handle_OnHealthDamage;
         m_HealthComponent.OnDead += Handle_OnPlayerDead;
 
         m_PlayerSO.PlayAnimation("Idle");
-        StartCoroutine(FindDefaultState());
+        StartCoroutine(FindDefaultStates());
     }
 
     private void OnDestroy()
@@ -120,7 +134,7 @@ public class PlayerJuiceController : MonoBehaviour
         if (m_DNIState == playerState)
         {
             if (playerState == PlayerStates.Falling)
-                m_PlayerSO.PlaySound("Land");
+                Camera.main.GetComponent<AudioSource>().PlayOneShot(m_Landing);
 
             m_DNIState = 0;
             CheckJuice(m_DefaultState);
@@ -132,6 +146,7 @@ public class PlayerJuiceController : MonoBehaviour
         {
             case PlayerStates.Ending:
                 m_PlayerSO.PlayAnimation("Ending");
+                StartCoroutine(m_PlayerSO.ZoomCamera(2, 4));
                 break;
             case PlayerStates.Dead:
                 DisableMovement();
@@ -147,6 +162,7 @@ public class PlayerJuiceController : MonoBehaviour
                 m_PlayerSO.StopSound();
                 m_PlayerSO.PlaySound("Hurt");
                 StartCoroutine(m_PlayerSO.Flash(m_SR, Color.red, 0.1f));
+                StartCoroutine(m_PlayerSO.CameraShake(0.1f, 0.2f));
                 break;
             case PlayerStates.Climbing:
                 m_PlayerSO.PlayAnimation("Ladder");
@@ -154,6 +170,7 @@ public class PlayerJuiceController : MonoBehaviour
             case PlayerStates.Landing:
                 m_PlayerSO.PlayAnimation("CrouchLanding");
                 m_PlayerSO.StopSound();
+                Camera.main.GetComponent<AudioSource>().Stop();
                 Camera.main.GetComponent<AudioSource>().PlayOneShot(m_BigLanding);
                 m_LandingParticleSystem.Play();
                 break;
@@ -170,7 +187,7 @@ public class PlayerJuiceController : MonoBehaviour
                     m_PlayerSO.PlaySound("Sword Slash");
                 }
                 m_PlayerSO.PlaySound("Grunt");
-                m_RunningParticle.Play(true);
+                m_RunningParticleSystem.Play(true);
                 break;
             case PlayerStates.Falling:
                 m_PlayerSO.PlayAnimation("Fall");
@@ -185,6 +202,7 @@ public class PlayerJuiceController : MonoBehaviour
                 m_PlayerSO.StopSound();
                 m_PlayerSO.PlaySound("Jump");
                 StopParticleSystem();
+                m_JumpingParticleSystem.Play(true);
                 break;
             case PlayerStates.EndCrouching:
                 m_PlayerSO.PlayAnimation("CrouchEnd");
@@ -193,7 +211,7 @@ public class PlayerJuiceController : MonoBehaviour
                 m_PlayerSO.PlayAnimation("Croush");
                 m_PlayerSO.StopSound();
                 m_PlayerSO.PlaySound("Running");
-                m_RunningParticle.Play(true);
+                m_RunningParticleSystem.Play(true);
                 break;
             case PlayerStates.StartCrouching:
                 m_PlayerSO.PlayAnimation("CrouchStart");
@@ -201,7 +219,7 @@ public class PlayerJuiceController : MonoBehaviour
             case PlayerStates.Walking:
                 m_PlayerSO.PlayAnimation("Run");
                 m_PlayerSO.PlaySound("Running");
-                m_RunningParticle.Play(true);
+                m_RunningParticleSystem.Play(true);
                 break;
             default:
                 m_PlayerSO.PlayAnimation("Idle");
@@ -231,7 +249,7 @@ public class PlayerJuiceController : MonoBehaviour
 
     private void StopParticleSystem()
     {
-        m_RunningParticle.Stop(true, ParticleSystemStopBehavior.StopEmitting);
+        m_RunningParticleSystem.Stop(true, ParticleSystemStopBehavior.StopEmitting);
     }
 
     public void CameraShake()
@@ -270,14 +288,16 @@ public class PlayerJuiceController : MonoBehaviour
         m_BC.offset = new Vector2(m_BC.offset.x * -1, m_BC.offset.y);
 
         //change particle system
-        m_RunningParticle.gameObject.transform.localPosition = new Vector3(
-            m_RunningParticle.gameObject.transform.localPosition.x * -1, m_RunningParticle.gameObject.transform.localPosition.y, m_RunningParticle.gameObject.transform.localPosition.z);
-        m_RunningParticle.gameObject.transform.eulerAngles = new Vector3(
-            m_RunningParticle.gameObject.transform.eulerAngles.x, m_RunningParticle.gameObject.transform.eulerAngles.y + m_PSRunRotation, m_RunningParticle.gameObject.transform.eulerAngles.z);
+        m_RunningParticleSystem.gameObject.transform.localPosition = new Vector3(
+            m_RunningParticleSystem.gameObject.transform.localPosition.x * -1, m_RunningParticleSystem.gameObject.transform.localPosition.y, m_RunningParticleSystem.gameObject.transform.localPosition.z);
+        m_RunningParticleSystem.gameObject.transform.eulerAngles = new Vector3(
+            m_RunningParticleSystem.gameObject.transform.eulerAngles.x, m_RunningParticleSystem.gameObject.transform.eulerAngles.y + m_PSRunRotation, m_RunningParticleSystem.gameObject.transform.eulerAngles.z);
         m_PSRunRotation *= -1;
     }
 
-    private IEnumerator FindDefaultState()
+    private bool m_IsOnLand = false;
+    private Collider2D m_LandingObject;
+    private IEnumerator FindDefaultStates()
     {
         while (m_NotDead)
         {
@@ -288,6 +308,26 @@ public class PlayerJuiceController : MonoBehaviour
 
             if (CharacterMovement.m_IsCrouched)
                 m_DefaultState = PlayerStates.StartCrouching;
+
+            m_LandingObject = Physics2D.OverlapBox(m_RaycastPosition.position, new Vector2(0.85f, 0.25f), 0f, m_GroundLayer);
+            if (m_LandingObject)
+            {
+                m_IsOnLand = m_LandingObject.tag == "Land";
+                if (m_IsOnLand)
+                {
+                    //green
+                    m_RunningMain.startColor = new ParticleSystem.MinMaxGradient(new Color(0.2946333f, 0.4528302f, 0.2840869f), new Color(0.1268245f, 0.2830189f, 0.1922496f));
+                    m_LandingMain.startColor = new ParticleSystem.MinMaxGradient(new Color(0.2946333f, 0.4528302f, 0.2840869f), new Color(0.1268245f, 0.2830189f, 0.1922496f));
+                    m_JumpingMain.startColor = new ParticleSystem.MinMaxGradient(new Color(0.2946333f, 0.4528302f, 0.2840869f), new Color(0.1268245f, 0.2830189f, 0.1922496f));
+                }
+                else
+                {
+                    //brown
+                    m_RunningMain.startColor = new ParticleSystem.MinMaxGradient(new Color(0.4716981f, 0.3388737f, 0.2247241f), new Color(0.2823530f, 0.1890769f, 0.1254902f));
+                    m_LandingMain.startColor = new ParticleSystem.MinMaxGradient(new Color(0.4716981f, 0.3388737f, 0.2247241f), new Color(0.2823530f, 0.1890769f, 0.1254902f));
+                    m_JumpingMain.startColor = new ParticleSystem.MinMaxGradient(new Color(0.4716981f, 0.3388737f, 0.2247241f), new Color(0.2823530f, 0.1890769f, 0.1254902f));
+                }
+            }
 
             yield return null;
         }

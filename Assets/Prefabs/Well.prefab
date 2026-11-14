@@ -236,3 +236,4 @@ MonoBehaviour:
   m_WellLine: Well... that sucks. Nothing happened. You've wasted your time.
   m_ShowText: 1
   m_SignUI: {fileID: 0}
+  m_SoundEffect: {fileID: 8300000, guid: ffebb3623e6dfe749bdc3ac8faea0341, type: 3}

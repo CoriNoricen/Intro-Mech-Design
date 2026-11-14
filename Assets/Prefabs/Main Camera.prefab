@@ -152,6 +152,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::CameraTracker
   m_PlayerHeight: 1
+  m_PlayerLookModifier: 0.7
 --- !u!82 &393059758672775832
 AudioSource:
   m_ObjectHideFlags: 0

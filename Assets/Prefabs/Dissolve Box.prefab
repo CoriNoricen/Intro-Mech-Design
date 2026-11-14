@@ -187,3 +187,4 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::Door
   m_Dissolve: {fileID: 8098931006338899952}
+  m_SoundEffect: {fileID: 8300000, guid: 9a6ae841f8f2c27468f87d78ef050712, type: 3}

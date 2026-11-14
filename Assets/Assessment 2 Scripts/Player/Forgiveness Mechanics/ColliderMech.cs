@@ -7,6 +7,7 @@ public class ColliderMech : MonoBehaviour
     private Rigidbody2D m_RB;
     private BoxCollider2D m_BC;
     private JumpStates m_JS;
+    private CharacterMovement m_CM;
     private Transform m_SRTransform;
 
     [SerializeField] private float m_SizeReduction = 0.6f;
@@ -24,6 +25,7 @@ public class ColliderMech : MonoBehaviour
         m_RB = gameObject.transform.root.GetComponent<Rigidbody2D>();
         m_BC = gameObject.transform.root.GetComponentsInChildren<BoxCollider2D>().ToArray()[1];
         m_JS = gameObject.transform.root.GetComponent<JumpStates>();
+        m_CM = gameObject.transform.root.GetComponent<CharacterMovement>();
         m_SRTransform = GetComponentInChildren<SpriteRenderer>().gameObject.transform;
     }
 
@@ -74,9 +76,11 @@ public class ColliderMech : MonoBehaviour
         //m_BC.size = m_BCOriginalSize;
     }
 
+    //GET HELP WITH THIS
     public void Crouch(bool isCrouching)
     {
-        m_SRTransform.localScale = new Vector3(m_SRTransform.localScale.x, (isCrouching ? m_SRTransform.localScale.y / 2 : m_SRTransform.localScale.y * 2), m_SRTransform.localScale.z);
+    //    m_BC.size = new Vector2(m_BC.size.x, (isCrouching ? 0.75f : 1.5f));
+    //    m_BC.transform.localPosition = new Vector2(m_BC.transform.localPosition.x, (isCrouching ? -0.38f : 0));
     }
 
     private IEnumerator FindHorizVert()
@@ -84,7 +88,7 @@ public class ColliderMech : MonoBehaviour
         while (m_IsSearching)
         {
             yield return new WaitForFixedUpdate();
-            if (m_RB.linearVelocityX > m_VelocityChanger)
+            if (m_CM.IsMoving())
             {
                 m_BCReducedSize = m_BCReducedSizeHoriz;
             }

@@ -31,6 +31,9 @@ public class CharacterHandling : CharacterInit
 
         m_ActionMap.Default.SprintHoriz.performed += Handle_SprintPerformed;
         m_ActionMap.Default.SprintHoriz.canceled += Handle_SprintCancelled;
+
+        m_ActionMap.Default.LookDown.performed += Handle_LookDownPerformed;
+        m_ActionMap.Default.LookDown.canceled += Handle_LookDownCanceled;
     }
 
     public void OnDisable()
@@ -49,7 +52,10 @@ public class CharacterHandling : CharacterInit
         m_ActionMap.Default.Crouch.canceled -= Handle_CrouchCanceled;
 
         m_ActionMap.Default.SprintHoriz.performed -= Handle_SprintPerformed;
-        m_ActionMap.Default.SprintHoriz.canceled -= Handle_SprintCancelled;
+        m_ActionMap.Default.SprintHoriz.canceled -= Handle_SprintCancelled; 
+        
+        m_ActionMap.Default.LookDown.performed -= Handle_LookDownPerformed;
+        m_ActionMap.Default.LookDown.canceled -= Handle_LookDownCanceled;
     }
     #endregion
 
@@ -93,6 +99,15 @@ public class CharacterHandling : CharacterInit
     private void Handle_CrouchCanceled(InputAction.CallbackContext context)
     {
         m_CharacterMovement.CrouchCanceled();
+    }
+
+    private void Handle_LookDownPerformed(InputAction.CallbackContext context)
+    {
+        m_CharacterMovement.LookDownPerformed();
+    }
+    private void Handle_LookDownCanceled(InputAction.CallbackContext context)
+    {
+        m_CharacterMovement.LookDownCanceled();
     }
     #endregion
 }

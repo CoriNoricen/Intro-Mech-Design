@@ -1,4 +1,5 @@
 using System.Collections;
+using System.Runtime.InteropServices.WindowsRuntime;
 using Unity.VisualScripting;
 using UnityEngine;
 using UnityEngine.InputSystem;
@@ -32,6 +33,11 @@ public class CharacterMovement : CharacterInit
 
     //variable jump height
     private float m_MoveJumpModifier = 1.0f;
+
+    //look down
+    private CameraTracker m_Camera;
+    private bool m_LookingDown = false;
+    [SerializeField] private float m_LookDownLength;
     #endregion
 
     private void Awake()
@@ -44,6 +50,8 @@ public class CharacterMovement : CharacterInit
 
         m_CrouchRaycastPosition = GameObject.FindGameObjectWithTag("GroundController").GetComponent<Transform>();
     }
+
+    public bool IsMoving() { return !(m_InMove == 0); }
 
     #region InputFunctions
     public void SetMovement(float direction)
@@ -188,8 +196,33 @@ public class CharacterMovement : CharacterInit
         interactable.Interact(gameObject);
     }
 
+    public void LookDownPerformed()
+    {
+        if (m_LookingDown)
+            return;
+
+        if (m_Camera == null)
+            m_Camera = Camera.main.GetComponent<CameraTracker>();
+
+        m_LookingDown = true;
+        m_Camera.m_PlayerHeight += m_LookDownLength;
+    }
+    public void LookDownCanceled()
+    {
+        if (!m_LookingDown)
+            return;
+
+        if (m_Camera == null)
+            m_Camera = Camera.main.GetComponent<CameraTracker>();
+
+        m_LookingDown = false;
+        m_Camera.m_PlayerHeight -= m_LookDownLength;
+    }
+
     public void CrouchPerformed()
     {
+        m_ColliderMech.Crouch(true);
+
         m_IsCrouched = true;
         m_SprintSpeed = 0.8f;
         m_MoveJumpModifier = m_CrouchMod;
@@ -208,6 +241,8 @@ public class CharacterMovement : CharacterInit
     }
     public void CrouchCanceled()
     {
+        m_ColliderMech.Crouch(false);
+
         m_IsCrouched = false;
         m_AtEdge = false;
 

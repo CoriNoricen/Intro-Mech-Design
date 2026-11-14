@@ -8,8 +8,11 @@ public class Well : MonoBehaviour, IInteractable
 
     public SignUI m_SignUI;
 
+    [SerializeField] private AudioClip m_SoundEffect;
+
     public void Interact(GameObject interactor)
     {
+        Camera.main.GetComponent<AudioSource>().PlayOneShot(m_SoundEffect);
         if (m_ShowText)
         {
             m_ShowText = false;

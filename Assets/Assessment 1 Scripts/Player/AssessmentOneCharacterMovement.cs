@@ -42,6 +42,8 @@ public class AssessmentOneCharacterMovement : MonoBehaviour
         m_CrouchRaycastPosition = GameObject.FindGameObjectWithTag("GroundController").GetComponent<Transform>();
     }
 
+    public bool IsMoving() { return !(m_InMove == 0); }
+
     #region InputFunctions
     public void SetMovement(float direction)
     {
@@ -164,6 +166,8 @@ public class AssessmentOneCharacterMovement : MonoBehaviour
 
     public void CrouchPerformed()
     {
+        m_ColliderMech.Crouch(true);
+
         m_IsCrouched = true;
         m_SprintSpeed = 0.8f;
         m_MoveJumpModifier = m_CrouchMod;
@@ -180,6 +184,8 @@ public class AssessmentOneCharacterMovement : MonoBehaviour
     }
     public void CrouchCanceled()
     {
+        m_ColliderMech.Crouch(false);
+
         m_IsCrouched = false;
         m_AtEdge = false;
 
