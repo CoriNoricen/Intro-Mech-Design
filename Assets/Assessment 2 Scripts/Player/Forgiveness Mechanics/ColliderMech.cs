@@ -76,7 +76,6 @@ public class ColliderMech : MonoBehaviour
         //m_BC.size = m_BCOriginalSize;
     }
 
-    //GET HELP WITH THIS
     public void Crouch(bool isCrouching)
     {
     //    m_BC.size = new Vector2(m_BC.size.x, (isCrouching ? 0.75f : 1.5f));
