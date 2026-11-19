@@ -129,6 +129,7 @@ GameObject:
   m_Component:
   - component: {fileID: 2034335}
   - component: {fileID: 2034336}
+  - component: {fileID: 2034337}
   m_Layer: 0
   m_Name: Background Sheet
   m_TagString: Untagged
@@ -210,6 +211,25 @@ SpriteRenderer:
   m_SpriteTileMode: 0
   m_WasSpriteAssigned: 1
   m_SpriteSortPoint: 0
+--- !u!114 &2034337
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 2034334}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 6e9e32b7281e96947899f72129830dbf, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::MoveBackground_asset_test.MoveBackground
+  speed: 0
+  m_Offset: 0
+  m_Count: 1
+  m_EndPointR: 100
+  m_StartPointR: -100
+  m_EndPointL: -100
+  m_StartPointL: 100
 --- !u!4 &4040547 stripped
 Transform:
   m_CorrespondingSourceObject: {fileID: 3199234433168532604, guid: 4c09aa47d6e0e954f899cb8efe5a6816, type: 3}
