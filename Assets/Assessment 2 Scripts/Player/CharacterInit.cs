@@ -10,7 +10,6 @@ public class CharacterInit : MonoBehaviour
     private void Awake()
     {
         m_PlayerJuiceController = GetComponentInChildren<PlayerJuiceController>();
-        Debug.Log(m_PlayerJuiceController);
     }
 
     public void init()

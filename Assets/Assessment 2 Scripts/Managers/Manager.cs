@@ -20,7 +20,7 @@ public class Manager : MonoBehaviour
 
     public static IEnumerator InvokeChangeScene(string[] addedScene, string[] removedScene)
     {
-        yield return new WaitForSeconds(2);
+        yield return new WaitForSeconds(3);
         ChangeScene?.Invoke(addedScene, removedScene);
     }
 

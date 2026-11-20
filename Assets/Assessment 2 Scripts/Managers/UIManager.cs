@@ -6,16 +6,20 @@ using UnityEngine.SceneManagement;
 public class UIManager : MonoBehaviour
 {
     [SerializeField] private GameObject[] m_Menus;
+    private static GameObject[] m_InitialisedMenus;
 
     // Start is called once before the first execution of Update after the MonoBehaviour is created
     void Start()
     {
+        m_InitialisedMenus = new GameObject[m_Menus.Length];
+
         CharacterInit.OnPlayerSpawned += Handle_FoundPlayer;
         LevelManager.OnLevelInstantiated += Handle_FoundLevel;
     }
 
     private void OnDestroy()
     {
+        m_InitialisedMenus = new GameObject[m_Menus.Length];
         CharacterInit.OnPlayerSpawned -= Handle_FoundPlayer;
     }
 
@@ -24,10 +28,13 @@ public class UIManager : MonoBehaviour
         Scene scene = SceneManager.GetSceneByName("UI Scene");
         SceneManager.SetActiveScene(scene);
 
-        GameObject menu = Instantiate(m_Menus[0]);
-        if (menu.TryGetComponent<PlayerUI>(out var playerUI))
+        if (m_InitialisedMenus[0] == null)
         {
-            playerUI.SetHeartsInUI(player.GetComponent<HealthComponent>());
+            m_InitialisedMenus[0] = Instantiate(m_Menus[0]);
+            if (m_InitialisedMenus[0].TryGetComponent<PlayerUI>(out var playerUI))
+            {
+                playerUI.SetHeartsInUI(player.GetComponent<HealthComponent>());
+            }
         }
     }
 
@@ -36,6 +43,9 @@ public class UIManager : MonoBehaviour
         Scene scene = SceneManager.GetSceneByName("UI Scene");
         SceneManager.SetActiveScene(scene);
 
-        GameObject menu = Instantiate(m_Menus[1]);
+        if (m_InitialisedMenus[1] == null)
+        {
+            m_InitialisedMenus[1] = Instantiate(m_Menus[1]);
+        }
     }
 }

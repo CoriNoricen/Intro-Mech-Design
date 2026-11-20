@@ -27,6 +27,12 @@ public class SecretItem : MonoBehaviour, IInteractable
         m_ParticleSystem.Stop();
     }
 
+    private void OnDestroy()
+    {
+        m_TotalNum = 0;
+        m_NumActivated = 0;
+    }
+
     public void Interact(GameObject interactor)
     {
         if (m_Activated)
@@ -42,6 +48,10 @@ public class SecretItem : MonoBehaviour, IInteractable
 
         Tilemap t = GameObject.FindGameObjectWithTag("Land").GetComponent<Tilemap>();
         StartCoroutine(Flash(t, Color.lightBlue, 0.3f));
+
+        m_NumActivated++;
+        if (m_NumActivated == m_TotalNum)
+            OnAllCollected?.Invoke();
     }
 
     private IEnumerator LoseGlow()

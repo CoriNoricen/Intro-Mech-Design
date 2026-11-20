@@ -103,7 +103,6 @@ public class MovementMech : MonoBehaviour
 
     public void JumpFalling()
     {
-        Debug.Log("falling");
         //reset jump buffer
         m_JumpBufferEnded = false;
 

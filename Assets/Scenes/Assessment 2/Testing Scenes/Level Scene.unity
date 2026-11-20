@@ -90304,6 +90304,10 @@ PrefabInstance:
     serializedVersion: 3
     m_TransformParent: {fileID: 0}
     m_Modifications:
+    - target: {fileID: 174262484006575030, guid: 35ff5f2cc18840a4ca4ecf97ed2779c2, type: 3}
+      propertyPath: m_SoundEffect
+      value: 
+      objectReference: {fileID: 8300000, guid: d3ef2585da1535840bce36b89e357874, type: 3}
     - target: {fileID: 4460813094189888138, guid: 35ff5f2cc18840a4ca4ecf97ed2779c2, type: 3}
       propertyPath: m_LocalScale.x
       value: -1
@@ -91795,7 +91799,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 3226521009676847262, guid: c13263f1f05170f4e849875cee5c46d0, type: 3}
       propertyPath: m_LocalPosition.x
-      value: 81.18
+      value: 79.92
       objectReference: {fileID: 0}
     - target: {fileID: 3226521009676847262, guid: c13263f1f05170f4e849875cee5c46d0, type: 3}
       propertyPath: m_LocalPosition.y
@@ -96688,17 +96692,36 @@ PrefabInstance:
       propertyPath: m_Name
       value: PF Village Props - Obstacle Platform X40
       objectReference: {fileID: 0}
-    m_RemovedComponents:
-    - {fileID: 846718474016397756, guid: 19c814d7a6d59b74686e74ddb900f806, type: 3}
+    m_RemovedComponents: []
     m_RemovedGameObjects: []
     m_AddedGameObjects: []
-    m_AddedComponents: []
+    m_AddedComponents:
+    - targetCorrespondingSourceObject: {fileID: 5373330553216305747, guid: 19c814d7a6d59b74686e74ddb900f806, type: 3}
+      insertIndex: -1
+      addedObject: {fileID: 712841511}
   m_SourcePrefab: {fileID: 100100000, guid: 19c814d7a6d59b74686e74ddb900f806, type: 3}
 --- !u!4 &712841509 stripped
 Transform:
   m_CorrespondingSourceObject: {fileID: 5373330553216305745, guid: 19c814d7a6d59b74686e74ddb900f806, type: 3}
   m_PrefabInstance: {fileID: 712841508}
   m_PrefabAsset: {fileID: 0}
+--- !u!1 &712841510 stripped
+GameObject:
+  m_CorrespondingSourceObject: {fileID: 5373330553216305747, guid: 19c814d7a6d59b74686e74ddb900f806, type: 3}
+  m_PrefabInstance: {fileID: 712841508}
+  m_PrefabAsset: {fileID: 0}
+--- !u!114 &712841511
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 712841510}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: febd32bb785677544b375e8da51019f3, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: '::'
 --- !u!1001 &721364291
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -100278,7 +100301,11 @@ PrefabInstance:
     m_Modifications:
     - target: {fileID: 4715780550471075503, guid: 8426075df7427764092e5e072baaa0b6, type: 3}
       propertyPath: m_Name
-      value: Ending (1)
+      value: SecretEnding
+      objectReference: {fileID: 0}
+    - target: {fileID: 4715780550471075503, guid: 8426075df7427764092e5e072baaa0b6, type: 3}
+      propertyPath: m_TagString
+      value: Ending
       objectReference: {fileID: 0}
     - target: {fileID: 4715780550471075504, guid: 8426075df7427764092e5e072baaa0b6, type: 3}
       propertyPath: m_Color.b
@@ -100343,6 +100370,10 @@ PrefabInstance:
     - target: {fileID: 4715780550696210198, guid: 8426075df7427764092e5e072baaa0b6, type: 3}
       propertyPath: m_Color.r
       value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 5101855235971339054, guid: 8426075df7427764092e5e072baaa0b6, type: 3}
+      propertyPath: 'm_AddedScenes.Array.data[0]'
+      value: Secret Scene
       objectReference: {fileID: 0}
     - target: {fileID: 5436841320595624111, guid: 8426075df7427764092e5e072baaa0b6, type: 3}
       propertyPath: m_Color.b
@@ -101033,6 +101064,10 @@ PrefabInstance:
     m_Modifications:
     - target: {fileID: 4715780550471075503, guid: 8426075df7427764092e5e072baaa0b6, type: 3}
       propertyPath: m_Name
+      value: Ending
+      objectReference: {fileID: 0}
+    - target: {fileID: 4715780550471075503, guid: 8426075df7427764092e5e072baaa0b6, type: 3}
+      propertyPath: m_TagString
       value: Ending
       objectReference: {fileID: 0}
     - target: {fileID: 4715780550471075504, guid: 8426075df7427764092e5e072baaa0b6, type: 3}

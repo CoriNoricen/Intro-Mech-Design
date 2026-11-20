@@ -205,7 +205,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::RelaxedSemiSolid
   m_WaitTime: 0.4
-  m_SoundEffect: {fileID: 0}
+  m_SoundEffect: {fileID: 8300000, guid: d3ef2585da1535840bce36b89e357874, type: 3}
 --- !u!1 &6697664604491603851
 GameObject:
   m_ObjectHideFlags: 0

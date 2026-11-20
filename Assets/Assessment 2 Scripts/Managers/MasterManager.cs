@@ -45,6 +45,9 @@ public class MasterManager : MonoBehaviour
             case "Lose Scene":
                 m_AudioClip = "A Lady";
                 break;
+            case "Secret Scene":
+                m_AudioClip = "Fate of the Stars";
+                break;
             default:
                 break;
         }

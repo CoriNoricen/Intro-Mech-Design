@@ -18,9 +18,9 @@ public class JumpStates : CharacterInit
     private bool m_IsJumpActive;
 
     [SerializeField] private float m_StartPeakGrav = 1.0f;
-    [SerializeField] private float m_FallTime = 1.75f;
+    [SerializeField] private float m_FallDist = 10.75f;
 
-    private float PlayerHardFallTime = float.MaxValue;
+    private float PlayerHardFallDist = 0;
 
     #region Grounded variables
     private bool _isGrounded;
@@ -87,7 +87,6 @@ public class JumpStates : CharacterInit
                      JumpFalling();
                     break;
             }
-            //Debug.Log(_jumpState);
         }
     }
     #endregion
@@ -173,19 +172,30 @@ public class JumpStates : CharacterInit
             m_IsJumpActive = true;
             m_CMove = StartCoroutine(C_JumpUpdate());
         }
+        else
+        {
+            StopCoroutine(m_CMove);
+            m_CMove = StartCoroutine(C_JumpUpdate());
+        }
 
-        //start falling counter here
-        PlayerHardFallTime = Time.time;
+        //start falling tracker here
+        PlayerHardFallDist = gameObject.transform.position.y;
     }
 
     private void JumpLanded()
     {
+        if (!m_IsJumpActive)
+        {
+            m_IsJumpActive = true;
+            m_CMove = StartCoroutine(C_JumpUpdate());
+        }
+
         m_MovementMech.JumpLanded();
         m_ColliderMech.JumpLanded();
 
         m_PlayerJuiceController.ApplyDefaultJuice(PlayerJuiceController.PlayerStates.Falling);
         //checks whether to play hard fall
-        if (Time.time - PlayerHardFallTime >= m_FallTime)
+        if (PlayerHardFallDist - gameObject.transform.position.y >= m_FallDist)
             m_PlayerJuiceController.ApplyJuice(PlayerJuiceController.PlayerStates.Landing);
 
     }

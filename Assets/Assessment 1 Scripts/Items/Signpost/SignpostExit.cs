@@ -16,9 +16,9 @@ public class SignpostExit : MonoBehaviour
         {
             m_Signpost.m_ShowText = true;
 
-            if (m_Signpost.m_SignUI == null)
-                m_Signpost.m_SignUI = FindFirstObjectByType<SignUI>();
-            m_Signpost.m_SignUI.SetTransparent(true);
+            if (Signpost.m_SignUI == null)
+                Signpost.m_SignUI = FindFirstObjectByType<SignUI>();
+            Signpost.m_SignUI.SetTransparent(true);
         }
     }
 }

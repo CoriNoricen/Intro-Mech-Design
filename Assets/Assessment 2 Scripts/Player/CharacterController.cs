@@ -45,7 +45,7 @@ public class CharacterController : CharacterInit
 
     private IEnumerator Respawn()
     {
-        yield return new WaitForSeconds(0.2f); //change to fade to black
+        yield return new WaitForSeconds(0.2f);
 
         //set variables for background offset
         if (m_Background == null)
@@ -57,8 +57,6 @@ public class CharacterController : CharacterInit
         gameObject.GetComponent<Rigidbody2D>().linearVelocity = Vector3.zero;
         m_Background.transform.position = new Vector3(
             m_Background.transform.position.x - offset, m_Background.transform.position.y, m_Background.transform.position.z);
-
-        //unfade here
     }
 
     private void Handle_OnPlayerDead(MonoBehaviour causer)

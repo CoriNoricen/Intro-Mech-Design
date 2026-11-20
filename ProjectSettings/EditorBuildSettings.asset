@@ -35,6 +35,9 @@ EditorBuildSettings:
   - enabled: 1
     path: Assets/Scenes/Assessment 2/Testing Scenes/Level Scene.unity
     guid: ac24acca2a30eda428102482be54111c
+  - enabled: 1
+    path: Assets/Scenes/Assessment 2/Testing Scenes/Secret Scene.unity
+    guid: 945b2ad92800e674481ab03de8adbf60
   m_configObjects:
     com.unity.input.settings.actions: {fileID: -944628639613478452, guid: 2bcd2660ca9b64942af0de543d8d7100, type: 3}
   m_UseUCBPForAssetBundles: 0

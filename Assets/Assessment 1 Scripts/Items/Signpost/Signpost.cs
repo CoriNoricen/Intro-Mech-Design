@@ -6,7 +6,7 @@ public class Signpost : MonoBehaviour, IInteractable
     [SerializeField] private string m_SignLine;
     public bool m_ShowText = true;
 
-    public SignUI m_SignUI;
+    public static SignUI m_SignUI;
     private Animator m_Animator;
 
     [SerializeField] private AudioClip m_SoundEffect;

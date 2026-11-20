@@ -151,6 +151,16 @@ public partial class @PlayerControls: IInputActionCollection2, IDisposable
                     ""interactions"": """",
                     ""initialStateCheck"": false,
                     ""priority"": 0
+                },
+                {
+                    ""name"": ""Suicide"",
+                    ""type"": ""Button"",
+                    ""id"": ""027a510a-fe0e-4da1-a4e2-86c23795bcdd"",
+                    ""expectedControlType"": """",
+                    ""processors"": """",
+                    ""interactions"": """",
+                    ""initialStateCheck"": false,
+                    ""priority"": 0
                 }
             ],
             ""bindings"": [
@@ -307,6 +317,17 @@ public partial class @PlayerControls: IInputActionCollection2, IDisposable
                     ""action"": ""LookDown"",
                     ""isComposite"": false,
                     ""isPartOfComposite"": false
+                },
+                {
+                    ""name"": """",
+                    ""id"": ""9de43269-bf02-4d47-9e8f-f8a12738410c"",
+                    ""path"": ""<Keyboard>/q"",
+                    ""interactions"": ""Hold(duration=0.8)"",
+                    ""processors"": """",
+                    ""groups"": """",
+                    ""action"": ""Suicide"",
+                    ""isComposite"": false,
+                    ""isPartOfComposite"": false
                 }
             ]
         }
@@ -321,6 +342,7 @@ public partial class @PlayerControls: IInputActionCollection2, IDisposable
         m_Default_Interact = m_Default.FindAction("Interact", throwIfNotFound: true);
         m_Default_Crouch = m_Default.FindAction("Crouch", throwIfNotFound: true);
         m_Default_LookDown = m_Default.FindAction("LookDown", throwIfNotFound: true);
+        m_Default_Suicide = m_Default.FindAction("Suicide", throwIfNotFound: true);
     }
 
     ~@PlayerControls()
@@ -407,6 +429,7 @@ public partial class @PlayerControls: IInputActionCollection2, IDisposable
     private readonly InputAction m_Default_Interact;
     private readonly InputAction m_Default_Crouch;
     private readonly InputAction m_Default_LookDown;
+    private readonly InputAction m_Default_Suicide;
     /// <summary>
     /// Provides access to input actions defined in input action map "Default".
     /// </summary>
@@ -442,6 +465,10 @@ public partial class @PlayerControls: IInputActionCollection2, IDisposable
         /// Provides access to the underlying input action "Default/LookDown".
         /// </summary>
         public InputAction @LookDown => m_Wrapper.m_Default_LookDown;
+        /// <summary>
+        /// Provides access to the underlying input action "Default/Suicide".
+        /// </summary>
+        public InputAction @Suicide => m_Wrapper.m_Default_Suicide;
         /// <summary>
         /// Provides access to the underlying input action map instance.
         /// </summary>
@@ -486,6 +513,9 @@ public partial class @PlayerControls: IInputActionCollection2, IDisposable
             @LookDown.started += instance.OnLookDown;
             @LookDown.performed += instance.OnLookDown;
             @LookDown.canceled += instance.OnLookDown;
+            @Suicide.started += instance.OnSuicide;
+            @Suicide.performed += instance.OnSuicide;
+            @Suicide.canceled += instance.OnSuicide;
         }
 
         /// <summary>
@@ -515,6 +545,9 @@ public partial class @PlayerControls: IInputActionCollection2, IDisposable
             @LookDown.started -= instance.OnLookDown;
             @LookDown.performed -= instance.OnLookDown;
             @LookDown.canceled -= instance.OnLookDown;
+            @Suicide.started -= instance.OnSuicide;
+            @Suicide.performed -= instance.OnSuicide;
+            @Suicide.canceled -= instance.OnSuicide;
         }
 
         /// <summary>
@@ -597,5 +630,12 @@ public partial class @PlayerControls: IInputActionCollection2, IDisposable
         /// <seealso cref="UnityEngine.InputSystem.InputAction.performed" />
         /// <seealso cref="UnityEngine.InputSystem.InputAction.canceled" />
         void OnLookDown(InputAction.CallbackContext context);
+        /// <summary>
+        /// Method invoked when associated input action "Suicide" is either <see cref="UnityEngine.InputSystem.InputAction.started" />, <see cref="UnityEngine.InputSystem.InputAction.performed" /> or <see cref="UnityEngine.InputSystem.InputAction.canceled" />.
+        /// </summary>
+        /// <seealso cref="UnityEngine.InputSystem.InputAction.started" />
+        /// <seealso cref="UnityEngine.InputSystem.InputAction.performed" />
+        /// <seealso cref="UnityEngine.InputSystem.InputAction.canceled" />
+        void OnSuicide(InputAction.CallbackContext context);
     }
 }

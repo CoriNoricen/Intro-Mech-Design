@@ -84,7 +84,6 @@ public class AssessmentOneJumpStates : MonoBehaviour
                      JumpFalling();
                     break;
             }
-            //Debug.Log(_jumpState);
         }
     }
     #endregion

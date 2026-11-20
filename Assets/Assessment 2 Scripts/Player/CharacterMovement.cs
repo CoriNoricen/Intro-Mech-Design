@@ -184,7 +184,7 @@ public class CharacterMovement : CharacterInit
             StartCoroutine(AttackInteraction(interactable));
         }
 
-        if (col != null && col.gameObject.name == "Ending")
+        if (col != null && col.gameObject.tag == "Ending")
             m_PlayerJuiceController.ApplyJuice(PlayerJuiceController.PlayerStates.Ending);
         else
             m_PlayerJuiceController.ApplyJuice(PlayerJuiceController.PlayerStates.Attacking);      
@@ -267,6 +267,19 @@ public class CharacterMovement : CharacterInit
         }
 
         m_AtEdge = false;
+    }
+
+    public void SuicideStarted()
+    {
+        m_PlayerJuiceController.Suicide(0);
+    }
+    public void SuicidePerformed()
+    {
+        m_PlayerJuiceController.Suicide(2);
+    }
+    public void SuicideCanceled()
+    {
+        m_PlayerJuiceController.Suicide(1);
     }
     #endregion
 }

@@ -34,6 +34,10 @@ public class CharacterHandling : CharacterInit
 
         m_ActionMap.Default.LookDown.performed += Handle_LookDownPerformed;
         m_ActionMap.Default.LookDown.canceled += Handle_LookDownCanceled;
+
+        m_ActionMap.Default.Suicide.started += Handle_SuicideStarted;
+        m_ActionMap.Default.Suicide.performed += Handle_SuicidePerformed;
+        m_ActionMap.Default.Suicide.canceled += Handle_SuicideCanceled;
     }
 
     public void OnDisable()
@@ -56,6 +60,10 @@ public class CharacterHandling : CharacterInit
         
         m_ActionMap.Default.LookDown.performed -= Handle_LookDownPerformed;
         m_ActionMap.Default.LookDown.canceled -= Handle_LookDownCanceled;
+
+        m_ActionMap.Default.Suicide.started -= Handle_SuicideStarted;
+        m_ActionMap.Default.Suicide.performed -= Handle_SuicidePerformed;
+        m_ActionMap.Default.Suicide.canceled -= Handle_SuicideCanceled;
     }
     #endregion
 
@@ -108,6 +116,19 @@ public class CharacterHandling : CharacterInit
     private void Handle_LookDownCanceled(InputAction.CallbackContext context)
     {
         m_CharacterMovement.LookDownCanceled();
+    }
+
+    private void Handle_SuicideStarted(InputAction.CallbackContext context)
+    {
+        m_CharacterMovement.SuicideStarted();
+    }
+    private void Handle_SuicidePerformed(InputAction.CallbackContext context)
+    {
+        m_CharacterMovement.SuicidePerformed();
+    }
+    private void Handle_SuicideCanceled(InputAction.CallbackContext context)
+    {
+        m_CharacterMovement.SuicideCanceled();
     }
     #endregion
 }

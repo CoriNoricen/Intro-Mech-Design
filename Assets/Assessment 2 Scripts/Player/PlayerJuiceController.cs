@@ -145,6 +145,7 @@ public class PlayerJuiceController : MonoBehaviour
         switch (playerState)
         {
             case PlayerStates.Ending:
+                DisableMovement();
                 m_PlayerSO.PlayAnimation("Ending");
                 StartCoroutine(m_PlayerSO.ZoomCamera(2, 4));
                 break;
@@ -266,8 +267,12 @@ public class PlayerJuiceController : MonoBehaviour
     private IEnumerator EnableMovement()
     {
         yield return new WaitForSeconds(1.4f);
-        ApplyDefaultJuice(PlayerStates.Landing);
-        m_CharacterHandling.OnEnable();
+
+        if (m_NotDead && m_PlayerState != PlayerStates.Ending)
+        {
+            ApplyDefaultJuice(PlayerStates.Landing);
+            m_CharacterHandling.OnEnable();
+        }
     }
 
     private bool m_Flipped = false;
@@ -330,6 +335,30 @@ public class PlayerJuiceController : MonoBehaviour
             }
 
             yield return null;
+        }
+    }
+
+    private Coroutine C_Suicide;
+    public void Suicide(int no)
+    {
+        if (no == 0)
+        {
+            //started
+            C_Suicide = StartCoroutine(m_PlayerSO.CameraShake(0.3f, 0.8f));
+        }
+        else if (no == 1)
+        {
+            //canceled
+            if (C_Suicide != null)
+            {
+                StopCoroutine(C_Suicide);
+                C_Suicide = null;
+            }
+        }
+        else if (no == 2)
+        {
+            //performed
+            m_HealthComponent.ApplyDamage(m_HealthComponent.GetMaxHealth(), this);
         }
     }
 }
