@@ -1,0 +1,21 @@
+:root {
+}
+
+.Fade {
+    transition-duration: 3s;
+    transition-timing-function: ease-in-sine;
+    transition-delay: 0s;
+    -unity-background-image-tint-color: rgb(0, 0, 0);
+    background-image: url("project://database/Packages/com.unity.2d.sprite/Editor/ObjectMenuCreation/DefaultAssets/Textures/Square.png?fileID=7482667652216324306&guid=48e93eef0688c4a259cb0eddcd8661f7&type=3#Square");
+}
+
+.UnFade {
+    transition-duration: 3s;
+    background-color: rgba(0, 0, 0, 0);
+    transition-timing-function: ease-in-sine;
+}
+
+.Back {
+    background-image: url("project://database/Packages/com.unity.2d.sprite/Editor/ObjectMenuCreation/DefaultAssets/Textures/Square.png?fileID=7482667652216324306&guid=48e93eef0688c4a259cb0eddcd8661f7&type=3#Square");
+    background-color: rgba(0, 0, 0, 0);
+}

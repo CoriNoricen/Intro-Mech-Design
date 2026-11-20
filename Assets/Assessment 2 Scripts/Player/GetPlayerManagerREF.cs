@@ -33,9 +33,9 @@ public class GetPlayerManagerREF : MonoBehaviour
 
     private void OnDestroy()
     {
-        foreach (MoveBackground mb in m_MB)
-        {
-            m_PlayerManager.SpawnedPlayer -= mb.FindPlayerReference;
-        }
+        //foreach (MoveBackground mb in m_MB)
+        //{
+        //    m_PlayerManager.SpawnedPlayer -= mb.FindPlayerReference;
+        //}
     }
 }
