@@ -359,6 +359,7 @@ public class PlayerJuiceController : MonoBehaviour
         {
             //performed
             m_HealthComponent.ApplyDamage(m_HealthComponent.GetMaxHealth(), this);
+            m_PlayerSO.PlaySound("Suicide");
         }
     }
 }
