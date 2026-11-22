@@ -107,8 +107,15 @@ public class PlayerJuiceController : MonoBehaviour
 
     private void Handle_OnHealthDamage(MonoBehaviour causer, float currentHealth, float maxHealth, float inboundDamage)
     {
-        ApplyJuice(PlayerStates.Hurt);
-        DoNotInterrupt(PlayerStates.Hurt);
+        if (inboundDamage > 0)
+        {
+            ApplyJuice(PlayerStates.Hurt);
+            DoNotInterrupt(PlayerStates.Hurt);
+        }
+        else
+        {
+            StartCoroutine(m_PlayerSO.Flash(m_SR, Color.lawnGreen, 0.1f));
+        }
     }
     private void Handle_OnPlayerDead(MonoBehaviour causer)
     {

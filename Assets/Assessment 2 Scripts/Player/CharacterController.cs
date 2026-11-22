@@ -29,6 +29,9 @@ public class CharacterController : CharacterInit
 
     private void Handle_OnHealthDamage(MonoBehaviour causer, float currentHealth, float maxHealth, float inboundDamage)
     {
+        if (inboundDamage <= 0)
+            return;
+
         if (causer.gameObject.transform.position.x < gameObject.transform.position.x)
             gameObject.GetComponent<Rigidbody2D>().linearVelocity = new Vector3(5, 1);
         else

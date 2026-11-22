@@ -53,9 +53,12 @@ public class PlayerUI : MonoBehaviour
     }
 
     private void Handle_ChangeHealth(MonoBehaviour causer, float currentHealth, float maxHealth, float damage)
-    {
-        for (int i = (int)maxHealth - 1; i > currentHealth - 1; i--)
-            m_Hearts[i].sprite = m_Sprite[1];
+    { 
+        for (int i = 0; i <= (int)maxHealth - 1; i++)
+            if (i < currentHealth)
+                m_Hearts[i].sprite = m_Sprite[0];
+            else
+                m_Hearts[i].sprite = m_Sprite[1];
     }
     private void Handle_NoHealth(MonoBehaviour causer)
     {
