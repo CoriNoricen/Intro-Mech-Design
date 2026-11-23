@@ -26,7 +26,7 @@ public class Manager : MonoBehaviour
 
     public static IEnumerator InvokeQuitGame()
     {
-        yield return new WaitForSeconds(2);
+        yield return new WaitForSeconds(3);
         QuitGame?.Invoke();
     }
 }

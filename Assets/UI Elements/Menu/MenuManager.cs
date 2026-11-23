@@ -7,6 +7,7 @@ public class MenuManager : Manager
 {
     private UIDocument m_UIDocument;
     private Button m_Play, m_Exit;
+    private FadeManager m_FadeManager;
 
     private bool m_Clicked = false;
 
@@ -18,7 +19,7 @@ public class MenuManager : Manager
     private void Awake()
     {
         m_AudioSource = GetComponent<AudioSource>();
-
+        m_FadeManager = GameObject.FindGameObjectWithTag("FadeManager").GetComponent<FadeManager>();
         m_UIDocument = GetComponent<UIDocument>();
 
         if (m_UIDocument == null)
@@ -59,6 +60,8 @@ public class MenuManager : Manager
             StartCoroutine(InvokeQuitGame());
         else
             StartCoroutine(InvokeChangeScene(m_AddedScenesButtonOne, m_RemovedScenesButtonOne));
+
+        StartCoroutine(m_FadeManager.Fade());
     }
 
     private void Handle_Exit(ClickEvent clickEvent)
@@ -72,5 +75,7 @@ public class MenuManager : Manager
             StartCoroutine(InvokeQuitGame());
         else
             StartCoroutine(InvokeChangeScene(m_AddedScenesButtonTwo, m_RemovedScenesButtonTwo));
+
+        StartCoroutine(m_FadeManager.Fade());
     }
 }

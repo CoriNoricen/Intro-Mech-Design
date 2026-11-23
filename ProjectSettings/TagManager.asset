@@ -10,6 +10,7 @@ TagManager:
   - Background
   - Land
   - Ending
+  - FadeManager
   layers:
   - Default
   - TransparentFX

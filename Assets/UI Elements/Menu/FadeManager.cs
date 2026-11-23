@@ -1,3 +1,5 @@
+using System.Collections;
+using System.Collections.Generic;
 using UnityEngine;
 using UnityEngine.UIElements;
 
@@ -13,25 +15,44 @@ public class FadeManager : MonoBehaviour
         if (m_UIDocument == null)
             Debug.LogError("No UIDocument found!");
 
-        m_VisualElement = m_UIDocument.rootVisualElement;
+        m_VisualElement = m_UIDocument.rootVisualElement.Q<VisualElement>("Background");
     }
 
     // Start is called once before the first execution of Update after the MonoBehaviour is created
     void Start()
     {
-        //Fade();
-        //Unfade();
+        StartCoroutine(Unfade());
     }
 
-    public void Unfade()
+    private IEnumerator Unfade()
     {
-        m_VisualElement.AddToClassList("UnFade");
-        //m_VisualElement.RemoveFromClassList("Fade");
+        m_VisualElement.pickingMode = PickingMode.Position;
+
+        float t = 0;
+        while (t < 3)
+        {
+            yield return null;
+            t += Time.deltaTime;
+
+            m_VisualElement.style.backgroundColor = new Color(0, 0, 0, 1 - (t / 3));
+        }
+
+        m_VisualElement.pickingMode = PickingMode.Ignore;
     }
 
-    public void Fade()
+    public IEnumerator Fade()
     {
-        m_VisualElement.AddToClassList("Fade");
-        //m_VisualElement.RemoveFromClassList("UnFade");
+        m_VisualElement.pickingMode = PickingMode.Position;
+
+        float t = 0;
+        while (t < 3)
+        {
+            yield return null;
+            t += Time.deltaTime;
+
+            m_VisualElement.style.backgroundColor = new Color(0, 0, 0, t / 3);
+        }
+
+        m_VisualElement.pickingMode = PickingMode.Ignore;
     }
 }
