@@ -8,7 +8,7 @@ public class SecretItem : MonoBehaviour, IInteractable
     public static event Action OnAllCollected;
 
     private bool m_Activated = false;
-    private static int m_NumActivated, m_TotalNum;
+    public static int m_NumActivated = 0, m_TotalNum = 0;
 
     private ParticleSystem m_ParticleSystem;
     [SerializeField] private SpriteRenderer m_Glow;
@@ -21,16 +21,10 @@ public class SecretItem : MonoBehaviour, IInteractable
 
     // Start is called once before the first execution of Update after the MonoBehaviour is created
     void Start()
-    {
+    {        
         m_TotalNum++;
 
         m_ParticleSystem.Stop();
-    }
-
-    private void OnDestroy()
-    {
-        m_TotalNum = 0;
-        m_NumActivated = 0;
     }
 
     public void Interact(GameObject interactor)
