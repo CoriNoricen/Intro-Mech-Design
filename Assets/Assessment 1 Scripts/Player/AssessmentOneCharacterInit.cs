@@ -6,6 +6,6 @@ public class AssessmentOneCharacterInit : MonoBehaviour
 { 
     public void init()
     {
-
+        //initilaisation chains
     }
 }

@@ -11,7 +11,6 @@ public class AssessmentOneHealthComponent : MonoBehaviour
     private float m_CurrentHealth;
 
 
-    //[SerializeField] private Vector3 m_RespawnLocation;
     private static Vector3 m_RespawnLocation = new Vector3(0, 1, 0);
 
     private void Start()
@@ -21,6 +20,7 @@ public class AssessmentOneHealthComponent : MonoBehaviour
 
     public void ApplyDamage(float damage, MonoBehaviour causer)
     {
+        //calculates damage to prevent errors
         float change = Mathf.Min(m_CurrentHealth, damage);
         m_CurrentHealth -= change;
 
@@ -28,6 +28,7 @@ public class AssessmentOneHealthComponent : MonoBehaviour
         if (m_CurrentHealth == 0) { OnDead?.Invoke(causer); }
     }
 
+    //getter and setter for respawn point
     public Vector3 GetRespawnPoint() { return m_RespawnLocation; }
     public void SetRespawnPoint(Vector3 dir) { m_RespawnLocation = dir; }
 }

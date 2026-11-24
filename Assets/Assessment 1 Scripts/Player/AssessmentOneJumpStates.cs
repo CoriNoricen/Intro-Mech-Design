@@ -60,10 +60,6 @@ public class AssessmentOneJumpStates : MonoBehaviour
         get => _jumpState;
         set
         {
-            //ensures mass is set properly (clamp falling speed)
-            //if (_jumpState == PlayerJumpState.Falling)
-            //    m_RB.mass /= 5;
-
             _jumpState = value;
             switch (_jumpState)
             {

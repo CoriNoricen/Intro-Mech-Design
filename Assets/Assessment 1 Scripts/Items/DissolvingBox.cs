@@ -17,6 +17,7 @@ public class DissolvingBox : MonoBehaviour, IInteractable
 
     private IEnumerator DestroyBox()
     {
+        //check when box has finished dissolving
         while (m_Dissolve.playing == true)
         {
             yield return new WaitForFixedUpdate();

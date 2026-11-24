@@ -20,6 +20,8 @@ public class Signpost : MonoBehaviour, IInteractable
     {
         Camera.main.GetComponent<AudioSource>().PlayOneShot(m_SoundEffect);
         m_Animator.Play(0);
+
+        //show text in UI
         if (m_ShowText)
         {
             m_ShowText = false;

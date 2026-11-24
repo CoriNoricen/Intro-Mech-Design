@@ -31,6 +31,7 @@ public class AssessmentOneColliderMech : MonoBehaviour
 
     private void Start()
     {
+        //calclate reduced sizes
         m_BCOriginalSize = m_BC.size;
         m_BCReducedSizeHoriz = new Vector2(m_BC.size.x, m_BC.size.y * m_SizeReduction);
         m_BCReducedSizeVert = new Vector2(m_BC.size.x * m_SizeReduction, m_BC.size.y);
@@ -43,6 +44,7 @@ public class AssessmentOneColliderMech : MonoBehaviour
 
     private IEnumerator Wait()
     {
+        //waits before setting back to original collider
         for (int i = 0; i < m_WaitTime; i++)
             yield return new WaitForFixedUpdate();
 
@@ -68,16 +70,17 @@ public class AssessmentOneColliderMech : MonoBehaviour
 
     public void JumpFalling()
     {
-        //m_BC.size = m_BCOriginalSize;
+
     }
 
     public void JumpLanded()
     {
-        //m_BC.size = m_BCOriginalSize;
+
     }
 
     public void Crouch(bool isCrouching)
     {
+        //needs fixing before properly implemented
         m_BC.size = new Vector2(m_BC.size.x, (isCrouching ? m_BC.size.y / 2 : m_BC.size.y * 2));
         m_BC.transform.localPosition = new Vector2(m_BC.transform.localPosition.x, (isCrouching ? -0.5f : 0));
     }

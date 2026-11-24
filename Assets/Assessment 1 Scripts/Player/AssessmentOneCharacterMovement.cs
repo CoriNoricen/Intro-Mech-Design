@@ -84,12 +84,14 @@ public class AssessmentOneCharacterMovement : MonoBehaviour
 
     private IEnumerator C_MoveUpdate()
     {
+        //update friction material
         if (!m_FrictionMaterial && ((m_InMove > 0 && m_RB.linearVelocityX < 0) || (m_InMove < 0 && m_RB.linearVelocityX > 0)))
         {
             m_RB.sharedMaterial = m_PhysicsMaterial[1];
             m_FrictionMaterial = true;
         }
 
+        //run while moving
         while (m_IsMoveActive)
         {
             yield return new WaitForFixedUpdate();
@@ -103,6 +105,7 @@ public class AssessmentOneCharacterMovement : MonoBehaviour
                 m_RB.linearVelocityX = m_RB.linearVelocityX > 0 ? m_MoveSpeed * m_SprintSpeed : -m_MoveSpeed * m_SprintSpeed;
             }
 
+            //update friciton material
             if (m_FrictionMaterial && ((m_InMove > 0 && m_RB.linearVelocityX >= 0) || (m_InMove < 0 && m_RB.linearVelocityX <= 0)))
             {
                 m_RB.sharedMaterial = m_PhysicsMaterial[0];
@@ -160,6 +163,7 @@ public class AssessmentOneCharacterMovement : MonoBehaviour
 
         if (col != null && col.transform.root.TryGetComponent<IInteractable>(out var interactable))
         {
+            //call interaction
             interactable.Interact(gameObject);
         }
     }
